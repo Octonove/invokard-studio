@@ -102,6 +102,7 @@ by the montage engine (§ 6) or added later.
 | `getInputProps()` | the `--props` of the render |
 | `import {loadFont} from 'invokard-studio/google-fonts/<Family>'` | `loadFont('normal'\|'italic', {weights: ['400','700'], subsets: ['latin']})` → `{fontFamily}`; any Google family, the module name without spaces (`PlayfairDisplay`); `loadGoogleFont('Family Name', style, options)` from `'invokard-studio/google-fonts'` for names that do not split cleanly |
 | `import {ThreeCanvas} from 'invokard-studio/three'` | a @react-three/fiber canvas drawn once per frame |
+| `import {PaperScene, …} from 'invokard-studio/styles/<style>'` | a finished look for a 3D scene — `paper`, `clay`, `neon` or `watercolor` —: its scene component, materials, pieces and motion helpers (`styles.md`) |
 
 Code written for the same subset of the `remotion` API (imports from `remotion`, `@remotion/google-fonts/*`,
 `@remotion/three`) builds unchanged: the bundler maps those imports to this runtime. Only the pieces in this table exist;

@@ -5,10 +5,12 @@ description: >-
   YouTube and LinkedIn, and animations drawn frame by frame (kinetic type, animated ads, product shots in 3D, charts,
   physics, particles). Two engines: a Python montage engine (reelkit) for script, voice-over, AI or own images and
   clips, word-by-word captions with the key word highlighted, music cut on the beat, effects and the final MP4; and an
-  animation engine (React drawn in a headless browser, encoded with ffmpeg). Use when asked for "a reel", "a short",
+  animation engine (React drawn in a headless browser, encoded with ffmpeg), with four finished looks for 3D scenes:
+  paper pop-up, clay stop motion, neon and watercolour. Use when asked for "a reel", "a short",
   "a vertical video", "a 16:9 video for YouTube or LinkedIn", "turn this article into a video", "captions like those
   reels", "a before/after video from these clips", "an animated ad", "motion graphics", "animate this with code", "a
-  3D product video", or to re-render or retouch a video made with this skill. Not for generating a single image or
+  3D product video", "a paper / clay / neon / watercolour animation", or to re-render or retouch a video made with
+  this skill. Not for generating a single image or
   clip (use your media provider directly) nor for writing only the script.
 license: See LICENSE in the repository root.
 compatibility: >-
@@ -58,6 +60,7 @@ them at `.env.example`.
 | The client's own clips or photos | **B · Footage**: contact sheets → pick segments → cut on the beat → before/after → end card | `references/footage.md` |
 | A recorded narration, an interview, a song | **C · Own audio**: `align.py` gives word timings → captions from words | `references/production.md` § Captions |
 | An ad, a title, a chart, a product to show off, with no footage needed | **D · Drawn**: an animation project (React) → still of the key frame → frames → render | `references/animation.md` |
+| A scene that should look like paper pop-up, clay, neon or watercolour | **D · Drawn**, inside the scene component of a style | `references/styles.md` |
 
 Routes mix: a footage reel can carry a generated voice; a generated reel can end on the client's real logo photo; any
 reel can carry drawn layers or a drawn end card (§ 5).
@@ -162,6 +165,9 @@ A project is a folder with `package.json`, `src/index.jsx` (`registerRoot` + one
 `public/` for its files. Components import from `'invokard-studio'`: `useCurrentFrame`, `spring`, `interpolate`,
 `Sequence`, `Img` + `staticFile`, `OffthreadVideo`, fonts from `'invokard-studio/google-fonts/<Family>'` (fifteen
 families ship with the engine and need no network; any other is downloaded once), 3D from `'invokard-studio/three'`.
+For a finished look, import a style — `'invokard-studio/styles/paper'`, `clay`, `neon` or `watercolor` — and put your
+meshes inside its scene component (`PaperScene`, `ClayScene`, …): it brings the materials, light and post-processing.
+Read `references/styles.md` and the reference of the style first; each one starts from a minimal example that works.
 
 ```bash
 node <skill>/animation/cli.mjs still  src/index.jsx Ad out/ad.png --frame 120     # 1. design the key frame
@@ -220,6 +226,8 @@ drawn animation, the audio mix). If a provider is connected, just use it, within
 - `references/production.md` — image and video prompts, style references, morphs, caption syntax, safe zones, audio.
 - `references/footage.md` — reels from the client's clips: contact sheets, extract, beat grid, music splice, wipe, end card.
 - `references/animation.md` — the animation engine: project, commands, API, rules, montage + animation, troubleshooting.
+- `references/styles.md` — the four visual styles (paper, clay, neon, watercolour): choosing one, rules, and
+  `references/styles/<style>.md` with the API, a minimal example and the cost of each.
 - `references/providers.md` — Magnific MCP tools, Magnific REST, ElevenLabs, faster-whisper; credits; keys.
 - `references/api.md` — every function of `reelkit.py`, `pieces.py`, `media.py`, `align.py` with its arguments, and
   the default positions per format.

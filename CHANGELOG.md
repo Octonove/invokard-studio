@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Visual styles** (`animation/styles/`): four finished looks for 3D scenes, imported as
+  `invokard-studio/styles/<style>` — `paper` (cut card and pop-up books), `clay` (plasticine stop motion), `neon`
+  (glowing tubes at night, wet ground, flicker) and `watercolor` (washes on cold-pressed paper). Each brings its scene
+  component with the light, background, shadows and post-processing, its materials and pieces, and motion helpers
+  that are pure functions of the frame. Everything is drawn by code: no images, no downloads. Docs in
+  `references/styles.md` and `references/styles/<style>.md`, demos in `examples/styles/<style>/`, `node cli.mjs
+  doctor` lists them, tested in `test/styles.test.mjs`.
+- **Fix:** `import {loadGoogleFont} from 'invokard-studio/google-fonts'` (the module without a family) did not build.
 - **Bundled fonts.** Fifteen open-licensed families (Inter, Outfit, Figtree, Poppins, Montserrat, Space Grotesk,
   Barlow, Barlow Condensed, Oswald, Anton, Bebas Neue, Playfair Display, Fraunces, Shrikhand, Caveat; SIL OFL, every
   weight, latin and latin-ext) ship in `animation/fonts` and never touch the network. Other Google Fonts families

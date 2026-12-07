@@ -40,6 +40,14 @@ el agente lo lea antes de escribir el suyo: ese fichero *es* el montaje.
 | ![Zorro](examples/animation/mascota.gif) | ![Lata](examples/animation/producto3d.gif) | ![Fruta](examples/animation/fisica.gif) | ![Partículas](examples/animation/particulas.gif) | ![Reel animado](examples/animated-reel/preview.gif) |
 | Un zorro entra con una pila de libros, casi la tira y enseña la oferta. SVG. | Una lata con gotas de condensación gira en un plató. three.js, texturas dibujadas con código. | La fruta cae, rebota en las letras y llena una caja. planck.js. | Miles de puntos de luz escriben dos mensajes y el nombre de la tienda. Canvas 2D. | Subtítulos sobre la voz, un titular y unos contadores dibujados sobre el montaje y un cierre dibujado. |
 
+**Cuatro estilos visuales** — con un import, una escena 3D sale con un acabado completo
+([references/styles.md](skills/invokard-studio/references/styles.md), demos en [examples/styles/](examples/styles/)):
+
+| Papel | Plastilina | Neón | Acuarela |
+|:---:|:---:|:---:|:---:|
+| ![Papel](examples/styles/paper/preview.gif) | ![Plastilina](examples/styles/clay/preview.gif) | ![Neón](examples/styles/neon/preview.gif) | ![Acuarela](examples/styles/watercolor/preview.gif) |
+| Cartulina que se despliega de un libro pop-up: grano, cantos más oscuros, sombras suaves de color y desenfoque de maqueta. | Plastilina en stop motion: huellas y marcas de herramienta, aplastar y estirar, movimiento a pasos. | Tubos de cristal que dibuja una chispa, letras que se encienden una a una y reflejos en el suelo mojado. | Aguadas que florecen en papel de grano, pigmento acumulado en los bordes y un paisaje que se pinta solo. |
+
 ## Cómo funciona
 
 ```
@@ -146,8 +154,9 @@ node skills/invokard-studio/animation/cli.mjs render src/index.jsx Titulo out/ti
 ```
 
 Secuencias, series, bucles, fotogramas congelados, imágenes y clips de vídeo de `public/`, cualquier tipografía de
-Google (se descarga una vez y después funciona sin internet), 3D con three.js, MP4 (H.264, BT.709), ProRes 4444 o PNG
-con transparencia. En un reel, las animaciones transparentes son capas sobre el montaje y las opacas son planos
+Google (se descarga una vez y después funciona sin internet), 3D con three.js y cuatro acabados para él (papel,
+plastilina, neón y acuarela: un import, ver [references/styles.md](skills/invokard-studio/references/styles.md)), MP4
+(H.264, BT.709), ProRes 4444 o PNG con transparencia. En un reel, las animaciones transparentes son capas sobre el montaje y las opacas son planos
 (`scripts/animation.py`). Toda la API, las reglas y los problemas frecuentes:
 [references/animation.md](skills/invokard-studio/references/animation.md).
 

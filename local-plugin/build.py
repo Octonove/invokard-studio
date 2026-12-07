@@ -44,6 +44,26 @@ def copy(src, dst):
     shutil.copyfile(src, dst)
 
 
+# Never copied from a folder taken whole: dependencies, caches, renders and system files.
+SKIP_DIRS = {'node_modules', '.invokard', 'work', 'out', 'frames', 'review', '__pycache__'}
+SKIP_FILES = {'.DS_Store', 'Thumbs.db', 'desktop.ini'}
+
+
+def files_under(src):
+    """The files of a folder, as paths relative to it, without SKIP_DIRS and SKIP_FILES."""
+    for root, dirs, files in os.walk(src):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for f in files:
+            if f not in SKIP_FILES:
+                yield os.path.relpath(os.path.join(root, f), src)
+
+
+def tree(src, dst):
+    """Copies a folder whole, without SKIP_DIRS and SKIP_FILES."""
+    for rel in files_under(src):
+        copy(os.path.join(src, rel), os.path.join(dst, rel))
+
+
 def patch(text, pairs, where):
     for old, new in pairs:
         n = text.count(old)
@@ -229,13 +249,19 @@ def build(out):
           'each folder has its `OFL.txt`), latin and latin-ext, every weight the family ships:\n\n' +
           '\n'.join(f'- {f}' for f in index) + '\n')
 
+    # ------------------------------------------------------------ visual styles: all code, nothing online, copied whole
+    tree(os.path.join(an_src, 'styles'), os.path.join(an_out, 'styles'))
+    tree(os.path.join(SKILL, 'references', 'styles'), os.path.join(sk, 'references', 'styles'))
+    copy(os.path.join(SKILL, 'references', 'styles.md'), os.path.join(sk, 'references', 'styles.md'))
+
     # ------------------------------------------------------------ examples (they draw and synthesise their own media)
     for ex, files in (('first-reel', ('reel.py', 'README.md', 'preview.jpg')),
-                      ('animated-reel', ('reel.py', 'README.md', 'preview.gif', 'anim/package.json', 'anim/src/index.jsx'))):
+                      ('animated-reel', ('reel.py', 'README.md', 'preview.gif', 'anim/package.json', 'anim/src/index.jsx')),
+                      ('styles', sorted(files_under(os.path.join(REPO, 'examples', 'styles'))))):
         for f in files:
             src = os.path.join(REPO, 'examples', ex, f)
             dst = os.path.join(out, 'examples', ex, f)
-            if f.endswith(('.py', '.md', '.json', '.jsx')):
+            if f.endswith(('.py', '.md', '.json', '.jsx', '.js')):
                 t = read(src).replace('skills/invokard-studio/', f'skills/{NAME}/') \
                              .replace("'skills', 'invokard-studio', 'scripts'", f"'skills', '{NAME}', 'scripts'")
                 write(dst, t)

@@ -6,7 +6,7 @@
 //   node cli.mjs still  <entry> <composition> [out.png] [--frame N]
 //   node cli.mjs frames <entry> <composition> <prefix> --frames 0,34,68     -> <prefix>-f000.png, <prefix>-f034.png...
 //   node cli.mjs list   <entry>                            compositions in the entry file
-//   node cli.mjs doctor                                    node, browser and ffmpeg found
+//   node cli.mjs doctor                                    node, browser, ffmpeg, fonts and styles found
 //   node cli.mjs browser                                   download a browser (only if there is no Chrome or Edge)
 //
 // Options: --props '{"title":"Hi"}' or --props props.json · --concurrency N · --frames 0-59 · --crf 18
@@ -16,6 +16,7 @@ import {basename, extname} from 'node:path';
 import {defaultConcurrency, findFfmpeg, installBrowser, launchBrowser, listCompositions, renderMedia, renderStills}
   from './src/index.mjs';
 import {bundledFonts, OFFLINE} from './src/server.mjs';
+import {styleIds} from './src/bundle.mjs';
 
 const argv = process.argv.slice(2);
 const flags = {};
@@ -56,6 +57,7 @@ try {
     console.log(`tabs per render: ${defaultConcurrency()}`);
     console.log(`fonts: ${bundledFonts().length} bundled families (${bundledFonts().join(', ')}); ` +
       (OFFLINE ? 'local build: nothing is downloaded' : 'any other Google Fonts family is downloaded once and cached'));
+    console.log(`styles: ${styleIds().join(', ') || 'none'} (import from 'invokard-studio/styles/<name>')`);
   } else if (command === 'browser') {
     process.exit(installBrowser());
   } else if (command === 'list') {

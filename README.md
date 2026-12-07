@@ -39,6 +39,14 @@ before writing their own: that file *is* the edit.
 | ![Fox](examples/animation/mascota.gif) | ![Can](examples/animation/producto3d.gif) | ![Fruit](examples/animation/fisica.gif) | ![Particles](examples/animation/particulas.gif) | ![Animated reel](examples/animated-reel/preview.gif) |
 | A fox walks in with a pile of books, almost drops them and shows the offer. SVG. | A can with condensation drops turns on a set. three.js, textures drawn with code. | Fruit falls, bounces off the letters and fills a crate. planck.js. | Thousands of points of light write two messages and the shop's name. Canvas 2D. | Captions on the voice, a kinetic headline and counters drawn over the montage, a drawn end card. |
 
+**Four visual styles** — one import gives a 3D scene a finished look
+([references/styles.md](skills/invokard-studio/references/styles.md), demos in [examples/styles/](examples/styles/)):
+
+| Paper | Clay | Neon | Watercolour |
+|:---:|:---:|:---:|:---:|
+| ![Paper](examples/styles/paper/preview.gif) | ![Clay](examples/styles/clay/preview.gif) | ![Neon](examples/styles/neon/preview.gif) | ![Watercolour](examples/styles/watercolor/preview.gif) |
+| Cut card that unfolds from a pop-up book: grain, darker cut edges, soft coloured shadows, tilt-shift depth of field. | Plasticine in stop motion: fingerprints and tool marks, squash and stretch, motion on twos. | Glass tubes drawn by a spark, letters that switch on one by one, reflections on wet ground. | Washes that bloom on cold-pressed paper, pigment pooling at the edges, a landscape that paints itself. |
+
 ## How it works
 
 ```
@@ -176,7 +184,9 @@ node skills/invokard-studio/animation/cli.mjs render src/index.jsx Title out/tit
 ```
 
 Sequences, series, loops, frozen frames, images and video clips from `public/`, any Google font (downloaded once, then
-offline), 3D with three.js, MP4 (H.264, BT.709), ProRes 4444 or PNG frames with transparency. In a reel, transparent
+offline), 3D with three.js and four finished looks for it (paper, clay, neon and watercolour: one import, see
+[references/styles.md](skills/invokard-studio/references/styles.md)), MP4 (H.264, BT.709), ProRes 4444 or PNG frames
+with transparency. In a reel, transparent
 animations are layers over the montage and opaque ones are shots (`scripts/animation.py`). The whole API, the rules
 and the troubleshooting: [references/animation.md](skills/invokard-studio/references/animation.md).
 

@@ -94,7 +94,8 @@ jobs:
       - name: Animation engine (install, doctor, tests)
         working-directory: skills/invokard-studio/animation
         shell: bash
-        env: { INVOKARD_TEST_OUT: '${{ runner.temp }}/animation-test' }
+        # Runners have no GPU: the 3D tests (visual styles) draw with WebGL in software.
+        env: { INVOKARD_TEST_OUT: '${{ runner.temp }}/animation-test', INVOKARD_TEST_GL: swangle }
         run: |
           npm ci --no-fund --no-audit
           node cli.mjs doctor

@@ -7,13 +7,14 @@
 // in a safe mode: every import is resolved and every file is read by this module (Node's resolution rules), and esbuild
 // never lists a folder.
 import {build} from 'esbuild';
-import {existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, extname, isAbsolute, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 export const ENGINE = resolve(SRC, '..');
+const STYLES = join(ENGINE, 'styles');
 const SHARED = /^(react|react-dom|scheduler|three|@react-three\/fiber)(\/.*)?$/;
 const ASSETS = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.avif', '.mp4', '.webm', '.mov', '.mp3', '.wav',
   '.woff', '.woff2', '.ttf', '.otf', '.glb', '.gltf', '.hdr'];
@@ -40,7 +41,8 @@ const page = (css) => '<!doctype html><html><head><meta charset="utf-8">' +
   (css ? '<link rel="stylesheet" href="/bundle.css">' : '') + '</head>' +
   '<body><div id="invokard-root"></div><script src="/bundle.js"></script></body></html>';
 
-const fontModule = (name) => name
+// `name` is a family module (Inter) or '*' for the bare 'invokard-studio/google-fonts' (esbuild drops an empty path).
+const fontModule = (name) => name !== '*'
   ? `import {createFont} from ${JSON.stringify(join(SRC, 'fonts.js'))};\n` +
     `export const fontFamily = ${JSON.stringify(familyName(name))};\nexport const loadFont = createFont(fontFamily);\n`
   : `export {loadGoogleFont, createFont} from ${JSON.stringify(join(SRC, 'fonts.js'))};\n`;
@@ -51,8 +53,15 @@ const engineModules = (b, file, ns) => {
   // The API. `remotion` maps here too, so code written for that API's subset builds unchanged.
   b.onResolve({filter: /^(invokard-studio|remotion)$/}, () => ({path: join(SRC, 'runtime.js'), namespace: ns}));
   b.onResolve({filter: /^(invokard-studio\/three|@remotion\/three)$/}, () => ({path: join(SRC, 'three.jsx'), namespace: ns}));
+  // Visual styles: 'invokard-studio/styles/<id>' is the folder styles/<id> of the engine (its index file).
+  b.onResolve({filter: /^invokard-studio\/styles\/[^/]+$/}, (a) => {
+    const id = a.path.slice('invokard-studio/styles/'.length);
+    const found = /^[a-z0-9-]+$/.test(id) && findFile(join(STYLES, id, 'index'));
+    return found ? {path: found, namespace: ns}
+      : {errors: [{text: `There is no style "${id}". Styles: ${styleIds().join(', ') || 'none installed'}`}]};
+  });
   b.onResolve({filter: /^(invokard-studio|@remotion)\/google-fonts(\/[^/]+)?$/}, (a) =>
-    ({path: a.path.split('/').slice(2).join('/'), namespace: 'invokard-font'}));
+    ({path: a.path.split('/')[2] || '*', namespace: 'invokard-font'}));
   b.onLoad({filter: /.*/, namespace: 'invokard-font'}, (a) => ({resolveDir: SRC, loader: 'js', contents: fontModule(a.path)}));
 };
 
@@ -79,6 +88,10 @@ const findFile = (base) => {
   for (const e of CODE_EXTS) if (isFile(base + e)) return base + e;
   for (const e of CODE_EXTS) if (isFile(join(base, 'index' + e))) return join(base, 'index' + e);
   return null;
+};
+// The styles that ship with the engine: the folders of styles/ that have an index file.
+export const styleIds = () => {
+  try { return readdirSync(STYLES).filter((d) => findFile(join(STYLES, d, 'index'))).sort(); } catch { return []; }
 };
 // Package resolution the way a browser bundler does it: `exports` with the conditions browser / import / module /
 // default (first matching key in the package's own order), else the `browser`, `module` or `main` field. Packages are

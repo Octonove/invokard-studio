@@ -2,7 +2,8 @@
 import React, {useState} from 'react';
 import {AbsoluteFill, Composition, registerRoot} from 'invokard-studio';
 import {loadFont as outfit} from 'invokard-studio/google-fonts/Outfit';
-import {loadFont as lobster} from 'invokard-studio/google-fonts/Lobster';
+// The bare module, for any family by name: it must build too.
+import {loadGoogleFont} from 'invokard-studio/google-fonts';
 
 const {fontFamily} = outfit('normal', {weights: ['800'], subsets: ['latin']});
 
@@ -14,7 +15,7 @@ const Bundled = () => {
 
 // Lobster is not bundled: in a local-only build the render must stop with an error that names it.
 const NotBundled = () => {
-  const [font] = useState(() => lobster('normal', {weights: ['400']}).fontFamily);
+  const [font] = useState(() => loadGoogleFont('Lobster', 'normal', {weights: ['400']}).fontFamily);
   return <AbsoluteFill style={{background: '#1E3A5F', fontFamily: font}} />;
 };
 
