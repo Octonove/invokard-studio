@@ -105,7 +105,7 @@ export function neonIcon(icon) {
   const k = 1 / Math.max(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   return {
     width: (x1 - x0) * k, height: (y1 - y0) * k,
-    strokes: def.strokes.map((s) => ({closed: !!s.closed, corners: (s.corners || 0) * k,
+    strokes: def.strokes.map((s) => ({closed: !!s.closed, corners: (s.corners || 0) * k, ...(s.bare ? {bare: true} : {}),
       points: s.points.map(([x, y]) => [(x - cx) * k, (y - cy) * k])})),
   };
 }

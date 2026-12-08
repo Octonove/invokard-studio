@@ -98,7 +98,7 @@ export function tubeHead(points, reveal, {curve, closed = false, corners = 0, ra
 // An icon of NEON_ICONS (by name) or any {strokes: [{points, closed, corners}]}, `size` metres on its larger side,
 // centred on `position`. reveal 0..1 draws its strokes one after another, each for a share of the time that matches
 // its length. A small closed loop (under `bare` metres round: a pepperoni, a key hole) is bent without electrodes,
-// whose return bends would turn it into a hook.
+// whose return bends would turn it into a hook; so is a stroke marked {bare: true} (one that ends against another).
 const perimeter = (pts, closed) => pts.reduce((a, p, k) => (k < pts.length - 1 || closed
   ? a + Math.hypot(pts[(k + 1) % pts.length][0] - p[0], pts[(k + 1) % pts.length][1] - p[1]) : a), 0);
 const iconPlan = (icon, size, bare) => {
@@ -106,7 +106,7 @@ const iconPlan = (icon, size, bare) => {
   const parts = strokes.map((s) => {
     const points = s.points.map(([x, y]) => [x * size, y * size]);
     const length = perimeter(points, s.closed);
-    return {points, closed: s.closed, corners: s.corners * size, length, small: s.closed && length < bare};
+    return {points, closed: s.closed, corners: s.corners * size, length, small: !!s.bare || (s.closed && length < bare)};
   });
   const total = parts.reduce((a, p) => a + p.length, 0);
   let at = 0;

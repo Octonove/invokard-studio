@@ -164,7 +164,7 @@ An icon bent in glass, one `NeonTube` per stroke, drawn in stroke order.
 | `color`, `on`, `reveal` | — | `reveal` 0..1 runs over all strokes in order, as one pen |
 | `radius`, `glass`, `intensity`, `core`, `lights`, `spill`, `spark`, `wave` | as `NeonTube` | only the first four strokes cast spill lights |
 | `mount` | `true` | electrodes at the ends, as `NeonTube` |
-| `bare` | `0.5` | closed strokes shorter than this (metres) are bent without electrodes, so rings and small loops stay whole. A large value (`10`) keeps every closed stroke whole |
+| `bare` | `0.5` | closed strokes shorter than this (metres) are bent without electrodes, so rings and small loops stay whole. A large value (`10`) keeps every closed stroke whole. A stroke with `bare: true` is always bent without them |
 | `position`, `rotation` | — | |
 
 `NEON_ICONS` has 14 icons: `cup`, `wineglass`, `beer`, `scissors`, `heart`, `star`, `pizza`, `burger`,
@@ -173,6 +173,59 @@ An icon bent in glass, one `NeonTube` per stroke, drawn in stroke order.
 `{width, height, strokes}` scaled so the larger side is 1 and centred on the origin (it throws on an unknown
 name). `iconHead(icon, reveal, {size, radius, mount, bare})` gives the drawing head for `Sparks`, like
 `tubeHead`.
+
+### A logo or a product of the business: `neonPicture()`
+
+A picture of `public/` (PNG with or without transparency, JPG, WebP or SVG) bent in glass the way a sign
+maker would, as an icon for `NeonIcon` / `iconHead`. It is slow (pixels and distance fields), so it is made
+once and the frame is held meanwhile: call it through `useAsset` and mount the scene only when it has a value
+(a `ThreeCanvas` must not be waiting for anything; see `useAsset` in `references/styles.md`, «Your logo and product photos»).
+
+```jsx
+import {neonPicture, NeonIcon, NeonPhoto, photoFrame, frameSize, useAsset} from 'invokard-studio/styles/neon';
+
+const pic = useAsset(`neon:${file}`, () => neonPicture(file, {width: 2.5, height: 1.22, radius: 0.016}));
+if (!pic) return null;                              // before the <NeonScene>: the frame waits for it
+// pic.kind === 'icon':  <NeonIcon icon={pic.icon} size={pic.size} bare={10} ... />  (pic.width x pic.height metres)
+// pic.kind === 'photo': <NeonPhoto image={pic.image} width={w} height={w / pic.aspect} color={pic.color} />
+//                       + <NeonIcon icon={photoFrame(w, h)} size={frameSize(w, h)} bare={0} />
+```
+
+`neonPicture(name, {width, height, radius})` fits the drawing in `width` x `height` metres (a tall or square
+one as tall as `height`, a wide one up to `width`) for tubes of `radius`, and resolves to
+`{kind: 'icon', icon, size, width, height}` (pass `size` to `NeonIcon`) or, for a photo with a scene behind,
+`{kind: 'photo', image, aspect, color}`. Made once per name and room. How it bends:
+
+- **Thin parts** (narrower than `NEON_PICTURE.thin` = 2.6 tube diameters: letters, lines, stems, handles)
+  get one tube along their middle (thinned skeleton, spurs pruned, branches joined through junctions,
+  smoothed to the tightest bend glass takes, 1.2 diameters). A path that comes back to its start is a ring.
+- **Bodies** (what a disc 2.6 diameters wide fits in, a morphological opening) get a loop just inside their
+  edge, holes included; a part whose body is under a fifth of it stays thin all through (a letter is never half
+  outlined). Inside a body, a tube follows each edge where one flat colour meets another (`posterize()` of
+  `styles/shared.js`): a colour patch as thin as a stripe gets its middle line, the body's ground colour none,
+  and the lines keep 1.5 diameters in from the outline.
+- **Photos of products** (mean RGB distance to the flat colours over 14) follow their silhouette: gaps and
+  frills under 1.5 diameters are closed, and only the 10 longest interior lines (6 diameters or more) stay.
+- **Small print** (3 or more parts in a row, none taller than 3 diameters) is left out, with its accents.
+- **SVG**: elements that are only stroked are sampled from the file itself (`getPointAtLength`, in the page):
+  each stroke is the middle of a tube. Fills, text and embedded images are drawn and traced as above. A
+  filled `rect` covering the whole drawing is its background and is dropped.
+- **Background**: transparency is kept; a plain light or uniform background is flooded from the border by
+  `styles/image.js` (tolerance 44 RGB), and `clearHoles()` of `styles/shared.js` empties the patches of it the
+  drawing encloses (the inside of an O).
+- At most `NEON_PICTURE.strokes` (40) tubes: a busier drawing keeps its longest ones. Drawing order: row by
+  row from the top, left to right, each part whole, outline first. An open stroke that ends within two tubes
+  of another gets `bare: true` (no electrode, whose black return bend would cut into the other).
+- Traced at 400 px on the long side, more for a wide logo (a tube is never under 8 px, up to 800 px).
+
+`photoFrame(width, height, {gap, corner})` is the tube round a photo (an icon; pass
+`size = frameSize(width, height)`). `<NeonPhoto image width height on intensity light color position>` is the
+photo backlit in a steel box, like a menu board: under the bloom threshold, so it glows without blooming;
+`on` lights it (use `flicker`), `color` tints the light it casts (its average colour).
+
+The thresholds are in `NEON_PICTURE` (`work`, `thin`, `speck`, `print`, `hole`, `colors`, `margin`,
+`photo`, `photoLines`, `strokes`). A worked scene (an SVG logo bent in glass over a backlit photo) is the `Neon`
+composition of `examples/styles/pictures/`.
 
 ### `<Sparks>`
 

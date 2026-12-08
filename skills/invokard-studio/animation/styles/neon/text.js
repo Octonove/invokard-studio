@@ -97,7 +97,7 @@ function trace(alpha, W, H) {
 
 // ---------------------------------------------------------------- glyph parts (accents, dots, tildes)
 // The 8-connected parts of a mask: {pixels, area, cx, cy, y0, y1}.
-function components(mask, W, H) {
+export function components(mask, W, H) {
   const label = new Int32Array(W * H).fill(-1);
   const out = [];
   for (let s = 0; s < W * H; s++) {
@@ -200,7 +200,7 @@ function separatedOutline(alpha, W, H, grow, clear, line) {
 // Zhang-Suen thinning of the glyph mask, then the skeleton is read as a graph: paths run between end points and
 // junctions; at each junction the two branches that continue each other best are joined, so a letter becomes a few
 // long strokes, the way a glass bender would make it.
-function thin(img, W, H) {
+export function thin(img, W, H) {
   const del = [];
   for (let changed = true; changed;) {
     changed = false;
@@ -225,7 +225,7 @@ function thin(img, W, H) {
     }
   }
 }
-function skeletonPaths(img, W, H, spur) {
+export function skeletonPaths(img, W, H, spur) {
   const nb = (i) => {                                  // 4-neighbours, and diagonals not already bridged by them
     const out = [];
     for (const d of [-W, W, -1, 1]) if (img[i + d]) out.push(i + d);
@@ -354,7 +354,7 @@ export const resampleLoop = (loop, spacing, closed = true) => {
 };
 // Taubin smoothing (a shrink step and an inflate step) rounds corners without shrinking the shape. Open paths keep
 // their end points.
-const smoothLoop = (loop, passes, closed = true) => {
+export const smoothLoop = (loop, passes, closed = true) => {
   let p = loop;
   const n = p.length;
   for (let k = 0; k < passes * 2; k++) {
