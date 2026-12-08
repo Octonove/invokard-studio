@@ -168,6 +168,8 @@ families ship with the engine and need no network; any other is downloaded once)
 For a finished look, import a style — `'invokard-studio/styles/paper'`, `clay`, `neon` or `watercolor` — and put your
 meshes inside its scene component (`PaperScene`, `ClayScene`, …): it brings the materials, light and post-processing.
 Read `references/styles.md` and the reference of the style first; each one starts from a minimal example that works.
+The user's logo and product photos (PNG, JPG, WebP or SVG in `public/`) go into any style: printed on card, modelled in
+clay, bent in neon or painted (`references/styles.md`, «Your logo and product photos»).
 
 ```bash
 node <skill>/animation/cli.mjs still  src/index.jsx Ad out/ad.png --frame 120     # 1. design the key frame
@@ -226,8 +228,8 @@ drawn animation, the audio mix). If a provider is connected, just use it, within
 - `references/production.md` — image and video prompts, style references, morphs, caption syntax, safe zones, audio.
 - `references/footage.md` — reels from the client's clips: contact sheets, extract, beat grid, music splice, wipe, end card.
 - `references/animation.md` — the animation engine: project, commands, API, rules, montage + animation, troubleshooting.
-- `references/styles.md` — the four visual styles (paper, clay, neon, watercolour): choosing one, rules, and
-  `references/styles/<style>.md` with the API, a minimal example and the cost of each.
+- `references/styles.md` — the four visual styles (paper, clay, neon, watercolour): choosing one, rules, the user's
+  logo and product photos in each, and `references/styles/<style>.md` with the API, a minimal example and the cost of each.
 - `references/providers.md` — Magnific MCP tools, Magnific REST, ElevenLabs, faster-whisper; credits; keys.
 - `references/api.md` — every function of `reelkit.py`, `pieces.py`, `media.py`, `align.py` with its arguments, and
   the default positions per format.

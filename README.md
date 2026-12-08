@@ -47,6 +47,9 @@ before writing their own: that file *is* the edit.
 | ![Paper](examples/styles/paper/preview.gif) | ![Clay](examples/styles/clay/preview.gif) | ![Neon](examples/styles/neon/preview.gif) | ![Watercolour](examples/styles/watercolor/preview.gif) |
 | Cut card that unfolds from a pop-up book: grain, darker cut edges, soft coloured shadows, tilt-shift depth of field. | Plasticine in stop motion: fingerprints and tool marks, squash and stretch, motion on twos. | Glass tubes drawn by a spark, letters that switch on one by one, reflections on wet ground. | Washes that bloom on cold-pressed paper, pigment pooling at the edges, a landscape that paints itself. |
 
+Each style also takes your own logo and product photos (PNG, JPG, WebP or SVG): printed on card, modelled in clay,
+bent in neon tubes or painted ([demo](examples/styles/pictures/)).
+
 ## How it works
 
 ```

@@ -156,7 +156,8 @@ declare it with `@font-face`.
 For a finished look, import a style — `'invokard-studio/styles/paper'`, `clay`, `neon` or `watercolor` — and put your
 meshes inside its scene component (`PaperScene`, `ClayScene`, …): it brings the materials, light and post-processing,
 all drawn by code. Read `references/styles.md` and the reference of the style first; each one starts from a minimal
-example that works. `examples/styles/<style>/` in the plugin folder has a demo of each.
+example that works. `examples/styles/<style>/` in the plugin folder has a demo of each. The user's logo and product
+photos (PNG, JPG, WebP or SVG in `public/`) go into any style: `references/styles.md`, «Your logo and product photos».
 
 ```bash
 node <skill>/animation/cli.mjs still  src/index.jsx Ad out/ad.png --frame 120     # 1. design the key frame
@@ -197,8 +198,8 @@ files the user brings from wherever they like. Do not recommend a particular pro
 - `references/production.md` — the user's voice, captions, safe zones, audio, brands.
 - `references/footage.md` — reels from the user's clips: contact sheets, extract, beat grid, music splice, wipe, end card.
 - `references/animation.md` — the animation engine: project, commands, API, bundled fonts, montage + animation, troubleshooting.
-- `references/styles.md` — the four visual styles (paper, clay, neon, watercolour): choosing one, rules, and
-  `references/styles/<style>.md` with the API, a minimal example and the cost of each.
+- `references/styles.md` — the four visual styles (paper, clay, neon, watercolour): choosing one, rules, the user's
+  logo and product photos in each, and `references/styles/<style>.md` with the API, a minimal example and the cost of each.
 - `references/api.md` — every function of `reelkit.py`, `pieces.py` and `media.py` with its arguments, and the
   default positions per format.
 - `references/troubleshooting.md` — ffmpeg, fonts, Windows console, long renders.

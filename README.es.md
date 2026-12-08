@@ -48,6 +48,9 @@ el agente lo lea antes de escribir el suyo: ese fichero *es* el montaje.
 | ![Papel](examples/styles/paper/preview.gif) | ![Plastilina](examples/styles/clay/preview.gif) | ![Neón](examples/styles/neon/preview.gif) | ![Acuarela](examples/styles/watercolor/preview.gif) |
 | Cartulina que se despliega de un libro pop-up: grano, cantos más oscuros, sombras suaves de color y desenfoque de maqueta. | Plastilina en stop motion: huellas y marcas de herramienta, aplastar y estirar, movimiento a pasos. | Tubos de cristal que dibuja una chispa, letras que se encienden una a una y reflejos en el suelo mojado. | Aguadas que florecen en papel de grano, pigmento acumulado en los bordes y un paisaje que se pinta solo. |
 
+Cada estilo acepta también tu logotipo y las fotos de tus productos (PNG, JPG, WebP o SVG): impresos en cartulina,
+modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/styles/pictures/)).
+
 ## Cómo funciona
 
 ```
