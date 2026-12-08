@@ -4,10 +4,11 @@ description: >-
   Make videos with code, entirely on the user's computer: reels and shorts (9:16, 16:9, 1:1) from the user's own
   photos, clips, voice recordings and music, with word-by-word captions, animated headlines, charts, before/after
   wipes, cuts on the beat, end cards and a mixed soundtrack; and animations drawn frame by frame with React (kinetic
-  type, animated ads, charts, 3D, physics, particles). No accounts, no API keys, no downloads at render time. Use when
-  asked for "a reel", "a short", "a vertical video", "a 16:9 video for YouTube or LinkedIn", "captions like those
-  reels", "a before/after video from these clips", "cut these clips on the beat", "an animated ad", "motion graphics",
-  "animate this with code", "an animated chart" or "a 3D product video", or to re-render a video made with this skill.
+  type, animated ads, charts, 3D, physics, particles; four looks for 3D scenes: paper pop-up, clay, neon, watercolour).
+  No accounts, no API keys, no downloads at render time. Use when asked for "a reel", "a short", "a vertical video",
+  "a 16:9 video for YouTube or LinkedIn", "captions like those reels", "a before/after video from these clips", "cut
+  these clips on the beat", "an animated ad", "motion graphics", "animate this with code", "an animated chart" or "a 3D
+  product video", or to re-render a video made with this skill.
   It does not generate images, clips, voices or music with AI.
 license: MIT. See LICENSE in the plugin folder.
 compatibility: >-
@@ -53,6 +54,7 @@ numpy: `python -m pip install Pillow numpy` (it downloads them from PyPI once; s
 | The user's own clips or photos | **A · Footage**: contact sheets → pick segments → cut on the beat → before/after → end card | `references/footage.md` |
 | A script the user can record | **B · Voice**: the user records one file per sentence → captions word by word → cuts on words | `references/production.md` |
 | An ad, a title, a chart, a product to show off, with no footage | **C · Drawn**: an animation project (React) → still of the key frame → frames → render | `references/animation.md` |
+| A scene that should look like paper pop-up, clay, neon or watercolour | **C · Drawn**, inside the scene component of a style | `references/styles.md` |
 | Only text and music | **D · On-screen text**: the client's script as animated text over drawn or photo backgrounds, cut on the beat | `references/production.md` § Captions |
 
 Routes mix: a footage reel can carry the user's voice; any reel can carry drawn layers, a drawn chart or a drawn end
@@ -151,6 +153,10 @@ once; say so before you run it) and `node <skill>/animation/cli.mjs doctor`. A p
 families: Inter, Outfit, Figtree, Poppins, Montserrat, Space Grotesk, Barlow, Barlow Condensed, Oswald, Anton, Bebas
 Neue, Playfair Display, Fraunces, Shrikhand, Caveat. Another typeface: the user puts its file in `public/` and you
 declare it with `@font-face`.
+For a finished look, import a style — `'invokard-studio/styles/paper'`, `clay`, `neon` or `watercolor` — and put your
+meshes inside its scene component (`PaperScene`, `ClayScene`, …): it brings the materials, light and post-processing,
+all drawn by code. Read `references/styles.md` and the reference of the style first; each one starts from a minimal
+example that works. `examples/styles/<style>/` in the plugin folder has a demo of each.
 
 ```bash
 node <skill>/animation/cli.mjs still  src/index.jsx Ad out/ad.png --frame 120     # 1. design the key frame
@@ -191,6 +197,8 @@ files the user brings from wherever they like. Do not recommend a particular pro
 - `references/production.md` — the user's voice, captions, safe zones, audio, brands.
 - `references/footage.md` — reels from the user's clips: contact sheets, extract, beat grid, music splice, wipe, end card.
 - `references/animation.md` — the animation engine: project, commands, API, bundled fonts, montage + animation, troubleshooting.
+- `references/styles.md` — the four visual styles (paper, clay, neon, watercolour): choosing one, rules, and
+  `references/styles/<style>.md` with the API, a minimal example and the cost of each.
 - `references/api.md` — every function of `reelkit.py`, `pieces.py` and `media.py` with its arguments, and the
   default positions per format.
 - `references/troubleshooting.md` — ffmpeg, fonts, Windows console, long renders.

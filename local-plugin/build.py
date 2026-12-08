@@ -58,10 +58,22 @@ def files_under(src):
                 yield os.path.relpath(os.path.join(root, f), src)
 
 
+TEXT = ('.py', '.md', '.json', '.jsx', '.js', '.mjs')
+
+
+def local_paths(text):
+    """Points paths and imports of the skill folder at the local plugin's folder."""
+    return text.replace('skills/invokard-studio/', f'skills/{NAME}/') \
+               .replace("'skills', 'invokard-studio', 'scripts'", f"'skills', '{NAME}', 'scripts'")
+
+
 def tree(src, dst):
-    """Copies a folder whole, without SKIP_DIRS and SKIP_FILES."""
+    """Copies a folder whole, without SKIP_DIRS and SKIP_FILES, with local_paths() applied to text files."""
     for rel in files_under(src):
-        copy(os.path.join(src, rel), os.path.join(dst, rel))
+        if rel.endswith(TEXT):
+            write(os.path.join(dst, rel), local_paths(read(os.path.join(src, rel))))
+        else:
+            copy(os.path.join(src, rel), os.path.join(dst, rel))
 
 
 def patch(text, pairs, where):
@@ -100,7 +112,7 @@ def build(out):
 
     # ------------------------------------------------------------ montage engine (scripts), copied
     for f in ('pieces.py', 'new_reel.py', 'template_reel.py', 'animation.py'):
-        copy(os.path.join(SKILL, 'scripts', f), os.path.join(sk, 'scripts', f))
+        write(os.path.join(sk, 'scripts', f), local_paths(read(os.path.join(SKILL, 'scripts', f))))
     reelkit = read(os.path.join(SKILL, 'scripts', 'reelkit.py'))
     reelkit = re.sub(r'Captions from already-timed words, e\.g\. from `align\.py` \(faster-whisper\)',
                      'Captions from already-timed words (a subtitle file, for instance)', reelkit, count=1)
@@ -252,7 +264,7 @@ def build(out):
     # ------------------------------------------------------------ visual styles: all code, nothing online, copied whole
     tree(os.path.join(an_src, 'styles'), os.path.join(an_out, 'styles'))
     tree(os.path.join(SKILL, 'references', 'styles'), os.path.join(sk, 'references', 'styles'))
-    copy(os.path.join(SKILL, 'references', 'styles.md'), os.path.join(sk, 'references', 'styles.md'))
+    write(os.path.join(sk, 'references', 'styles.md'), local_paths(ref('styles.md')))
 
     # ------------------------------------------------------------ examples (they draw and synthesise their own media)
     for ex, files in (('first-reel', ('reel.py', 'README.md', 'preview.jpg')),
@@ -261,10 +273,8 @@ def build(out):
         for f in files:
             src = os.path.join(REPO, 'examples', ex, f)
             dst = os.path.join(out, 'examples', ex, f)
-            if f.endswith(('.py', '.md', '.json', '.jsx', '.js')):
-                t = read(src).replace('skills/invokard-studio/', f'skills/{NAME}/') \
-                             .replace("'skills', 'invokard-studio', 'scripts'", f"'skills', '{NAME}', 'scripts'")
-                write(dst, t)
+            if f.endswith(TEXT):
+                write(dst, local_paths(read(src)))
             else:
                 copy(src, dst)
 

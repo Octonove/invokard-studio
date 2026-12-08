@@ -10,8 +10,16 @@ sent anywhere while it works. MIT.
 |:---:|:---:|
 | ![A reel that uses both engines](examples/animated-reel/preview.gif) | ![Frames of the first-reel example](examples/first-reel/preview.jpg) |
 
-It is the local edition of [Invokard Studio](https://github.com/Octonove/invokard-studio): the same two engines, without
-the parts that use online media services.
+**Four visual styles** — one import gives a 3D scene a finished look, drawn entirely by code
+([references/styles.md](skills/invokard-studio-local/references/styles.md), demos in [examples/styles/](examples/styles/)):
+
+| Paper | Clay | Neon | Watercolour |
+|:---:|:---:|:---:|:---:|
+| ![Paper](examples/styles/paper/preview.gif) | ![Clay](examples/styles/clay/preview.gif) | ![Neon](examples/styles/neon/preview.gif) | ![Watercolour](examples/styles/watercolor/preview.gif) |
+| Cut card that unfolds from a pop-up book: grain, darker cut edges, soft coloured shadows, tilt-shift depth of field. | Plasticine in stop motion: fingerprints and tool marks, squash and stretch, motion on twos. | Glass tubes drawn by a spark, letters that switch on one by one, reflections on wet ground. | Washes that bloom on cold-pressed paper, pigment pooling at the edges, a landscape that paints itself. |
+
+It is the local edition of [Invokard Studio](https://github.com/Octonove/invokard-studio): the same two engines and the
+same four styles, without the parts that use online media services.
 
 ## What you can ask for
 
@@ -19,6 +27,7 @@ the parts that use online media services.
 - "Here are four voice recordings and three photos: make a reel with word-by-word captions and a before/after wipe."
 - "Draw an 8-second animated ad for my bakery: the headline 'Fresh bread at 7', a price tag that pops in, colours #1E3A5F and #CE6E61."
 - "Turn these numbers into a 10-second animated bar chart in 16:9 for LinkedIn."
+- "A 6-second neon sign with my shop's name that switches on letter by letter, for a vertical story."
 - "Re-render last week's reel in 1:1 for the feed."
 
 Claude writes a short `reel.py` (and, for drawn shots, a React component), previews the whole edit as a contact sheet,
@@ -43,7 +52,7 @@ Then ask for a reel or an animation. Your computer needs:
 
 Try it with no media of your own: `python examples/first-reel/reel.py` (montage) and `python
 examples/animated-reel/reel.py` (montage + animation) draw their pictures and synthesise their own stand-in voice and
-music on the first run.
+music on the first run. Each style demo in `examples/styles/<style>/` has its render commands in its README.
 
 ## What it runs, and what it sends
 
