@@ -162,10 +162,12 @@ const t = becomes(f, {at: 30, frames: 75});
   `scale` keeps the clay relief at world size). `kind: 'board'` for a photo with a scene: a board with a border in
   `frame` (cream by default) and the photo on it in patches of its colours. `color` is the clay it grows from: the
   photo's most used colour, or the board's border.
-- `clayLogo(name, {width 0.5, height 0.5})` resolves to `kind: 'plaque'`: the logo's colours in relief, one layer per
+- `clayLogo(name, {width 0.5, height 0.5, grid})` resolves to `kind: 'plaque'`: the logo's colours in relief, one layer per
   colour, on a plaque as big as fits `width` x `height` world units. A disc when the logo is about square (0.8-1.25)
   and its drawing keeps off the corners of its box (an emblem), else a box with round corners. The plaque takes the
   colour the logo had behind it (a logo on white: white); cream if it came cut out, dark if its drawing is pale.
+  `grid` (default `CLAY_PICTURE.logoGrid`, 280) is the cells on the logo's long side: a big plaque needs more for the
+  small print of its logo to stay sharp (about 560 for a plaque as big as a name).
 - `<ClayPicture picture form parts ball boil step frame seed contact …placement>` works like `ClayProduct`. `form`
   0…1 grows it from `ball` (a plaque is always whole): until 1 it is a smoothed star-shaped hull of the silhouette, and
   at 1 the exact piece appears. `parts` 0…1 presses the patches on one by one, biggest first, once it is whole. The
@@ -174,7 +176,8 @@ const t = becomes(f, {at: 30, frames: 75});
 
 How it models:
 
-- **Silhouette**: traced on a grid of `CLAY_PICTURE.grid` (200) cells on the long side (`logoGrid` 280 for a logo).
+- **Silhouette**: traced on a grid of `CLAY_PICTURE.grid` (200) cells on the long side (`logoGrid` 280 for a logo, or the `grid`
+  passed to `clayLogo`).
   Gaps narrower than `gap` (0.012 of the long side) are closed, so the parts make one piece; bits under `speck` (1 %)
   of the biggest are left out.
 - **Volume**: a round edge of radius `edge` (0.07) or half the local thickness, whichever is smaller (thin parts become

@@ -87,8 +87,16 @@ if (logo && !sign) return null;                     // the frame waits for it
 - **A missing or unreadable file stops the render** with a message that says what to do ("The picture "x.png" is not
   in public/…"). Check a new picture with a lone `still` before a sequence.
 - **Pale logos.** `picture.light` is true for a white logo; paper prints it on dark card and watercolour leaves it as
-  paper in a patch of colour. Very small marks (an accent over a capital in a tagline) can be erased with the dust of
-  a JPEG: check the frame.
+  paper in a patch of colour.
+- **A logo that already carries the name is the name.** Look at the logo before laying out the texts. If the
+  business's name is written in it, leave the name field empty: the logo takes the name's place, size and entrance
+  (in neon, the big sign lit tube by tube). Use its horizontal version if it has one: it fills that place better.
+  When the logo sits next to a written name instead, use its square or stacked version (the drawing above the name)
+  or one without the slogan: it comes out bigger and reads better.
+- **The person's own texts go in as they wrote them.** Their phrase and footer stay word for word, even when they
+  repeat the name or something the logo already says: never trim them yourself. If they repeat it, say so when you
+  hand the video over, in case they prefer to take it out. When you check that the business's name does not appear
+  twice, check only the texts you added; a repeat in their phrase or footer stays.
 - The thresholds are in `PICTURE` (loading, background, outline; `paper.md`), `CLAY_PICTURE` (`clay.md`) and
   `NEON_PICTURE` (`neon.md`); the props of `PaintedImage` are in `watercolor.md`.
 

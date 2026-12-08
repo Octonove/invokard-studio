@@ -184,7 +184,7 @@ A picture is `{name, kind, background, canvas, width, height, aspect, luminance,
 - `'cutout'`: it came with transparency (at least 0.5 % of its pixels with alpha under 240), and is used as it is;
 - `'removed'`: it had a plain background, white or any even colour: the background is flooded in from the border and
   taken out, the pixels of the drawing that touch it keep their share of coverage (soft edges), and the JPEG dust round
-  it is erased;
+  it is erased (not the accents, tildes and dots of its letters: see `markReach`);
 - `'photo'`: a scene behind it: it keeps its rectangle, and the style frames it.
 
 `canvas` is trimmed to what is drawn (a photo is not). `light` is true when what is drawn is too pale to read on white
@@ -201,12 +201,15 @@ Every threshold is in `PICTURE`:
 | `plain` | 0.9 | share of that ring that must be within `tolerance` of its median colour for the background to count as plain |
 | `tolerance` | 26 | RGB distance (0–255) to that colour, for the ring test |
 | `flood` | 44 | RGB distance up to which the flood from the border takes a pixel as background |
-| `speck` | 0.00012 | drawn islands smaller than this share of the picture are dust and are erased |
+| `speck` | 0.00012 | drawn islands smaller than this share of the picture are dust and are erased… |
+| `markReach` | 0.6 | … unless they lie within this share of a letter's height of it (an accent, a tilde, a dot) |
+| `markShare` | 0.05 | … and are at least this share of its area: JPEG specks beside a letter are smaller |
 | `outline` | 220 | px of the long side of the grid the die-cut outline is traced on |
 
 Worked use: the `Paper` composition of `examples/styles/pictures/` (a logo on a sign, a product die-cut and a photo on
 a polaroid). In the shop ad template the logo is a die-cut on a card glued to the name sign: on
-the left of the name up to 1.9 : 1, above it when wider, filling the sign when there is no name, and, when it is pale,
+the left of the name up to 1.9 : 1, above it when wider, filling the sign when there is no name (a logo that already
+carries the name: see «A logo that already carries the name is the name» in `references/styles.md`), and, when it is pale,
 on a card of the sign's colour a shade darker (on `CARD_DARK` if that shade is still too pale to carry white:
 `contrastInk(shade, CARD_WHITE, CARD_DARK)`). Files in the window's list stand among the catalogue's goods as die-cuts
 or polaroids.

@@ -82,7 +82,7 @@ const Clay = ({product = 'hamburguesa-brasa-y-pan.webp', logo = 'brasa-y-pan-sel
 // ---------------------------------------------------------------- neon: a logo bent in glass, a photo in a light box
 // neonPicture is made once through useAsset too. A photo with a scene behind cannot be bent: it is backlit in a box
 // framed by a tube.
-const Neon = ({logo = 'peluqueria-nandu-logo.svg', photo = 'terraza-la-guera.webp'}) => {
+const Neon = ({logo = 'cafe-lucero-logo.svg', photo = 'terraza-la-guera.webp'}) => {
   const frame = useCurrentFrame();
   const sign = useAsset(logo ? `neon:${logo}` : null, () => neonPicture(logo, {width: 2.4, height: 1.25, radius: 0.016}));
   const shot = useAsset(photo ? `neon:${photo}` : null, () => neonPicture(photo, {width: 1.2, height: 1.2}));

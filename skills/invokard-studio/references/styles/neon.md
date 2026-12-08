@@ -161,7 +161,7 @@ An icon bent in glass, one `NeonTube` per stroke, drawn in stroke order.
 |---|---|---|
 | `icon` | — | a name from `NEON_ICONS` or an icon object `{strokes: [{points, closed, corners}]}` |
 | `size` | `1` | the larger side, in metres |
-| `color`, `on`, `reveal` | — | `reveal` 0..1 runs over all strokes in order, as one pen |
+| `color`, `on`, `reveal` | — | `reveal` 0..1 runs over all strokes in order, as one pen. `on` is a value or a function `(k) => value` of the stroke index, so the strokes can strike one by one like letters |
 | `radius`, `glass`, `intensity`, `core`, `lights`, `spill`, `spark`, `wave` | as `NeonTube` | only the first four strokes cast spill lights |
 | `mount` | `true` | electrodes at the ends, as `NeonTube` |
 | `bare` | `0.5` | closed strokes shorter than this (metres) are bent without electrodes, so rings and small loops stay whole. A large value (`10`) keeps every closed stroke whole. A stroke with `bare: true` is always bent without them |
@@ -204,9 +204,14 @@ one as tall as `height`, a wide one up to `width`) for tubes of `radius`, and re
   outlined). Inside a body, a tube follows each edge where one flat colour meets another (`posterize()` of
   `styles/shared.js`): a colour patch as thin as a stripe gets its middle line, the body's ground colour none,
   and the lines keep 1.5 diameters in from the outline.
+- **Pointed shapes** (a star, a sparkle) are thin nearly all through, but one tube along their middle would
+  make a cross: a part with no hole, at least `NEON_PICTURE.point` (1.2) diameters wide at its deepest point,
+  which lies at its middle, and whose middle line runs `taper` (2) times shallower than that point or more, is
+  outlined like a body, on its very edge (not inset), so its points stay.
 - **Photos of products** (mean RGB distance to the flat colours over 14) follow their silhouette: gaps and
   frills under 1.5 diameters are closed, and only the 10 longest interior lines (6 diameters or more) stay.
-- **Small print** (3 or more parts in a row, none taller than 3 diameters) is left out, with its accents.
+- **Small print** (3 or more parts in a row, none taller than 3 diameters) is left out, with its accents and
+  dots, and with any part that fits whole in the row's band (an Í whose accent joined it, too tall to count).
 - **SVG**: elements that are only stroked are sampled from the file itself (`getPointAtLength`, in the page):
   each stroke is the middle of a tube. Fills, text and embedded images are drawn and traced as above. A
   filled `rect` covering the whole drawing is its background and is dropped.
@@ -224,7 +229,7 @@ photo backlit in a steel box, like a menu board: under the bloom threshold, so i
 `on` lights it (use `flicker`), `color` tints the light it casts (its average colour).
 
 The thresholds are in `NEON_PICTURE` (`work`, `thin`, `speck`, `print`, `hole`, `colors`, `margin`,
-`photo`, `photoLines`, `strokes`). A worked scene (an SVG logo bent in glass over a backlit photo) is the `Neon`
+`photo`, `photoLines`, `strokes`, `point`, `taper`). A worked scene (an SVG logo bent in glass over a backlit photo) is the `Neon`
 composition of `examples/styles/pictures/`.
 
 ### `<Sparks>`

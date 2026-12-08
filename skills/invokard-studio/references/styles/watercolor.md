@@ -377,7 +377,10 @@ and for the phrase and the small line under the painting (`crisp` for the small 
 **The business's logo and product in that ad.** The logo goes with the name over the sky: on its left when it is not
 wide (under 1.9 : 1, up to 250 px high, 24 px in from the ragged border), above it when it is wide (up to 125 × 760 px,
 the name taking the height left), in its place when there is no name; `halo={18} crisp sweep`, painted in the ink of
-the texts right after the name. The product stands on the lower edge of the painting, centred (`box={[320, 868, 440, 340]}
+the texts right after the name. A logo that already carries the business's name takes the name's place and is painted
+in the name's time (see «A logo that already carries the name is the name» in `references/styles.md`); if the big
+text is a place («Cadaqués») rather than the business, the place stays and the logo is painted beside it. The
+person's phrase and footer go in as they wrote them, even when they repeat the name. The product stands on the lower edge of the painting, centred (`box={[320, 868, 440, 340]}
 align={[0.5, 1]}`), sketched in pencil first (`pencil={0.35}`, `sketch` over frames 86–112) and painted with the
 foreground (`reveal(frame, 100, 64)`, `shadow={1}`, `whites`, `simplify={0.7}`, `ground` the sky colour). A photo with
 its scene is a vignette a little larger and less simplified (`[250, 830, 580, 390]`, `simplify={0.45}`), whose paper

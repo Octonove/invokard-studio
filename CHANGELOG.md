@@ -17,6 +17,17 @@
     product sketched in pencil and painted with its shadow, a photo as a vignette.
 - `useAsset()` (clay and neon) holds the frame while slow work made once per tab is done; a null or empty key gives
   null at once. Picture fields left empty change nothing: the frame is the same, pixel for pixel.
+- **Accents survive the background removal.** The dust cleaner keeps a small island close to a letter and not much
+  smaller than it (`PICTURE.markReach`, `markShare`): the Í of CAFETERÍA or REPOSTERÍA, the tilde of an Ñ, the dot
+  of an i. JPEG specks, alone or tiny beside a letter, are still erased.
+- **Neon stars.** A small filled shape that tapers to points (a star, a sparkle) is outlined on its edge instead of
+  traced along its middle, which drew a cross (`NEON_PICTURE.point`, `taper`). Dropped small print also takes any
+  letter that fits whole in its row's band (an Í whose accent joined it). `NeonIcon` takes `on` as a function of the
+  stroke index, so the tubes of a logo can strike one by one like letters.
+- **Sharper clay plaques.** `clayLogo(file, {grid})` sets the cells on the logo's long side (default 280): a big
+  plaque needs more for its small print to stay sharp.
+- **A logo that already carries the name is the name** (`references/styles.md`): it takes the name's place, and the
+  person's own phrase and footer still go in word for word.
 - Docs in `references/styles.md` («Your logo and product photos») and each `references/styles/<style>.md`; demo in
   `examples/styles/pictures/`; tested in `test/styles.test.mjs`.
 
