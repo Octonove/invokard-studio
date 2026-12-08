@@ -22,7 +22,9 @@ export const PICTURE = {
   plain: 0.9,          // share of that ring within `tolerance` of its median colour for the background to count as plain
   tolerance: 26,       // RGB distance (0–255) of a ring pixel to that colour
   flood: 44,           // RGB distance up to which the flood from the border takes a pixel as background
-  speck: 0.00012,      // drawn islands smaller than this share of the picture are dust (JPEG noise) and are erased
+  speck: 0.00012,      // drawn islands smaller than this share of the picture are dust (JPEG noise) and are erased…
+  markReach: 0.6,      // … unless they lie within this share of a letter's height of it (an accent, a tilde, a dot)
+  markShare: 0.05,     // … and are at least this share of its area (JPEG specks beside a letter are smaller)
   outline: 220,        // px of the long side of the grid a die-cut outline is traced on
 };
 
@@ -148,25 +150,43 @@ const removeBackground = (image, w, h, bg) => {
   }
 };
 
-// Erases islands of dust and returns the box of what is left (alpha > 0.5), or null when nothing is drawn.
+// Erases islands of dust and returns the box of what is left (alpha > 0.5), or null when nothing is drawn. Two passes:
+// first every island with its box, then the verdict. A small island close to a big one and not much smaller than it
+// is a mark of that letter (the accent of an Í, the tilde of an Ñ, the dot of an i) and stays; dust is small and
+// alone, or tiny next to a letter (the ringing of a JPEG).
 const despeckle = (image, w, h) => {
   const d = image.data, n = w * h, label = new Int32Array(n).fill(-1), stack = new Int32Array(n);
   const solid = (i) => d[i * 4 + 3] > 127;
   const minArea = Math.max(6, Math.round(PICTURE.speck * n));
-  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  const islands = [];
   for (let s = 0; s < n; s++) {
     if (label[s] !== -1 || !solid(s)) continue;
-    let top = 0, area = 0, bx0 = w, by0 = h, bx1 = -1, by1 = -1;
+    let top = 0, bx0 = w, by0 = h, bx1 = -1, by1 = -1;
     label[s] = s; stack[top++] = s;
     const members = [];
     while (top) {
       const i = stack[--top], x = i % w, y = (i / w) | 0;
-      members.push(i); area++;
+      members.push(i);
       if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y;
       const next = [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1];
       for (const j of next) if (j >= 0 && label[j] === -1 && solid(j)) { label[j] = s; stack[top++] = j; }
     }
-    if (area < minArea) {
+    islands.push({members, area: members.length, box: [bx0, by0, bx1, by1]});
+  }
+  // a mark: its centre inside a big island's box grown by markReach of that island's height (half that to the
+  // sides), and its area at least markShare of the big island's
+  const big = islands.filter((g) => g.area >= minArea);
+  const isMark = ({area, box}) => {
+    const cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2;
+    return area >= 6 && big.some((b) => {
+      const [bx0, by0, bx1, by1] = b.box, reach = PICTURE.markReach * (by1 - by0 + 1);
+      return area >= PICTURE.markShare * b.area && cx >= bx0 - reach / 2 && cx <= bx1 + reach / 2 &&
+        cy >= by0 - reach && cy <= by1 + reach;
+    });
+  };
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (const {members, area, box} of islands) {
+    if (area < minArea && !isMark({area, box})) {
       // dust: clear it and the soft pixels around it
       for (const i of members) {
         const x = i % w, y = (i / w) | 0;
@@ -177,7 +197,7 @@ const despeckle = (image, w, h) => {
       }
       continue;
     }
-    x0 = Math.min(x0, bx0); y0 = Math.min(y0, by0); x1 = Math.max(x1, bx1); y1 = Math.max(y1, by1);
+    x0 = Math.min(x0, box[0]); y0 = Math.min(y0, box[1]); x1 = Math.max(x1, box[2]); y1 = Math.max(y1, box[3]);
   }
   return x1 < 0 ? null : [x0, y0, x1 + 1, y1 + 1];
 };

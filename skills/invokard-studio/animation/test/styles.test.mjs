@@ -94,6 +94,40 @@ test('a picture that is not in public/ stops the render and says so', {skip}, as
   }
 });
 
+for (const [composition, what] of [
+  ['ChecksAccent', 'the background removal keeps an accent over a letter and erases the dust round it'],
+  ['ChecksStar', 'neon outlines a small star instead of drawing a cross along its middle'],
+  ['ChecksClayGrid', 'clayLogo is made once per grid'],
+]) {
+  test(`${what}`, {skip}, async () => {
+    const file = join(out, `${composition}.png`);
+    await renderStills({entry: fixture, composition, frames: [0], output: file, browser, timeoutMs: 120000});
+    assert.ok(stats(file).mean > 250, `${composition}: the check drew black (it does not hold)`);
+  });
+}
+
+test('neon: NeonIcon takes on as a function of the stroke index', {skip}, async () => {
+  const file = (n) => join(out, `NeonOn${n}.png`);
+  for (const n of ['Value', 'Function']) {
+    await renderStills({entry: fixture, composition: `NeonOn${n}`, frames: [0], output: file(n), browser, timeoutMs: 120000});
+  }
+  assert.ok(pixels(file('Value')).equals(pixels(file('Function'))), 'on={() => 0.4} and on={0.4} drew different frames');
+});
+
+// Two renders of the same pictures: equal but for GPU rounding (a few values, scattered, 1/255 off; the watercolour
+// scene with a logo and a product shows it about one run in four, before and after its pictures are cleaned).
+const nearlySame = (a, b) => {
+  const x = pixels(a), y = pixels(b);
+  if (x.length !== y.length) return false;
+  let off = 0;
+  for (let i = 0; i < x.length; i++) {
+    const d = Math.abs(x[i] - y[i]);
+    if (d > 1) return false;
+    off += d;
+  }
+  return off <= 1e-4 * x.length;
+};
+
 // The mean absolute difference (0-255) between two pictures of the same size, on their luma reduced to 54x68.
 const apart = (a, b) => {
   const luma = (f) => [...spawnSync(ffmpeg, ['-v', 'error', '-i', f, '-vf', 'scale=54:68,format=gray', '-f', 'rawvideo', '-'],
@@ -103,24 +137,25 @@ const apart = (a, b) => {
 };
 
 // Each case: a composition of examples/styles/pictures, the frame, the props that draw pictures (the defaults: a JPG
-// logo on white, PNGs and WebPs with transparency, photos with a scene, an SVG) and the props that leave them out.
+// logo on white, PNGs and WebPs with transparency, photos with a scene, a filled SVG) and the props that leave them out.
 const CASES = [
   ['Paper', 59, {}, {logo: '', products: []}],
   ['Clay', 99, {}, {product: '', logo: ''}],
   ['Neon', 89, {}, {logo: '', photo: ''}],
   ['Neon', 89, {logo: 'cafeteria-la-guera-logo.jpg', photo: ''}, {logo: '', photo: ''}],
+  ['Neon', 89, {logo: 'peluqueria-nandu-logo.svg', photo: ''}, {logo: '', photo: ''}],
   ['Watercolor', 109, {}, {logo: '', product: ''}],
 ];
 for (const [composition, frame, props, none] of CASES) {
   const name = `${composition}${props.logo ? ` (${props.logo})` : ''}`;
   test(`${name}: a logo and product photos are loaded and drawn, the same every time`, {skip}, async () => {
-    const file = (n) => join(out, `pictures-${composition}-${props.logo ? 'jpg-' : ''}${n}.png`);
+    const file = (n) => join(out, `pictures-${composition}-${props.logo ? `${props.logo}-` : ''}${n}.png`);
     const draw = (n, p) => renderStills({entry: pictures, composition, frames: [frame], output: file(n), props: p, browser,
       timeoutMs: 180000});
     await draw('with', props);
     await draw('again', props);
     await draw('without', none);
-    assert.ok(pixels(file('with')).equals(pixels(file('again'))), `${name}: two renders with the same pictures differ`);
+    assert.ok(nearlySame(file('with'), file('again')), `${name}: two renders with the same pictures differ`);
     const d = apart(file('with'), file('without'));
     assert.ok(d > 4, `${name}: the pictures barely changed the frame (mean difference ${d.toFixed(2)})`);
   });

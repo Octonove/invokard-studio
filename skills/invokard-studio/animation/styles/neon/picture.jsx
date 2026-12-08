@@ -24,6 +24,8 @@ export const NEON_PICTURE = {
   photo: 14,          // mean RGB distance of a picture to its flat colours over which it is a photo (not a flat logo)
   photoLines: 10,     // the most lines between colours a photo gets (its longest)
   strokes: 40,        // a busier drawing keeps only its longest tubes
+  point: 1.2,         // a pointed shape (a star) this many tubes wide or more at its middle is outlined (see pointed())
+  taper: 2,           // … when its middle line is this many times shallower than its deepest point, or more
 };
 
 const length = (p, closed) => {
@@ -65,11 +67,17 @@ function dropSmallPrint(parts, W, D) {
       Math.max(a[3], boxes[j][3])], [Infinity, Infinity, -Infinity, -Infinity]);
     rows.push(R);
   }
-  parts.forEach((c, k) => {                            // the accents and dots of a row that went
-    if (!small[k] || drop.has(k)) return;
+  // what goes with a row that went: its small accents and dots (their centre near the row), and any part that fits
+  // whole in the row's band (a letter whose accent joined it, too tall to count as small print)
+  parts.forEach((c, k) => {
+    if (drop.has(k)) return;
     const b = boxes[k], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
-    if (rows.some((R) => cx > R[0] - 0.5 * (R[3] - R[1]) && cx < R[2] + 0.5 * (R[3] - R[1]) && cy > R[1] - (R[3] - R[1]) &&
-      cy < R[3] + (R[3] - R[1]))) drop.add(k);
+    const near = (R) => {
+      const h = R[3] - R[1];
+      return small[k] ? cx > R[0] - 0.5 * h && cx < R[2] + 0.5 * h && cy > R[1] - h && cy < R[3] + h
+        : b[0] > R[0] - 0.5 * h && b[2] < R[2] + 0.5 * h && b[1] > R[1] - h && b[3] < R[3] + h;
+    };
+    if (rows.some(near)) drop.add(k);
   });
   return parts.filter((_, k) => !drop.has(k));
 }
@@ -179,6 +187,40 @@ function bridge(mask, W, H, rho) {
   return out;
 }
 
+// A small filled shape that tapers to points (a star, a sparkle) is thin almost everywhere, yet one tube along its
+// middle would draw a cross: it is outlined like a body instead, so its silhouette stays. It qualifies when it has no
+// hole, its deepest point lies near its middle and is NEON_PICTURE.point tubes wide or more, and the median depth along
+// its middle line is NEON_PICTURE.taper times shallower than that point or more (a stroke of even width is about as
+// deep all along). `inside`: how deep each pixel lies in the drawing; D: the tube diameter in pixels.
+function pointed(part, inside, W, H, D) {
+  let deepest = part.pixels[0], x0 = W, y0 = H, x1 = 0, y1 = 0;
+  for (const p of part.pixels) {
+    const x = p % W, y = (p - x) / W;
+    if (inside[p] > inside[deepest]) deepest = p;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  const top = inside[deepest], dx = deepest % W - part.cx, dy = Math.floor(deepest / W) - part.cy;
+  if (top < NEON_PICTURE.point * D / 2 || Math.hypot(dx, dy) > 0.15 * Math.max(x1 - x0, y1 - y0)) return false;
+  // no hole: every empty pixel of its box, grown by one, is reached from the box's edge
+  const bw = x1 - x0 + 3, bh = y1 - y0 + 3, box = new Uint8Array(bw * bh), seen = new Uint8Array(bw * bh);
+  for (const p of part.pixels) box[(Math.floor(p / W) - y0 + 1) * bw + (p % W) - x0 + 1] = 1;
+  const queue = [0];
+  seen[0] = 1;
+  for (let k = 0; k < queue.length; k++) {
+    const i = queue[k], x = i % bw;
+    for (const j of [x > 0 ? i - 1 : -1, x < bw - 1 ? i + 1 : -1, i - bw, i + bw]) {
+      if (j >= 0 && j < bw * bh && !box[j] && !seen[j]) { seen[j] = 1; queue.push(j); }
+    }
+  }
+  if (queue.length + part.area < bw * bh) return false;
+  // the taper: the deepest point against the median depth of its middle line
+  const img = new Uint8Array(W * H);
+  for (const p of part.pixels) img[p] = 1;
+  thin(img, W, H);
+  const line = part.pixels.filter((p) => img[p]).map((p) => inside[p]).sort((a, b) => a - b);
+  return line.length > 0 && top >= NEON_PICTURE.taper * line[Math.floor(line.length / 2)];
+}
+
 // Tubes for the drawn pixels (alpha > 127) of a W x H picture; r is the tube radius in pixels, data the RGBA (for the
 // lines between colours; without it, none). Returns [{points, closed, group}] in pixels (y down); the strokes of one
 // part share a group.
@@ -228,6 +270,11 @@ function maskStrokes(alpha, W, H, r, data = null) {
   const body = new Uint8Array(n), bodyArea = new Float64Array(parts.length);
   for (let i = 0; i < n; i++) if (label[i] >= 0 && toDeep[i] <= half + 0.5) { body[i] = 1; bodyArea[label[i]]++; }
   parts.forEach((c, k) => { c.solid = bodyArea[k] >= 0.2 * c.area; });
+  for (const c of parts) {                             // a star: a body all through
+    if (c.solid || !pointed(c, inside, W, H, D)) continue;
+    c.solid = c.pointed = true;
+    for (const p of c.pixels) body[p] = 1;
+  }
   for (let i = 0; i < n; i++) if (body[i] && !parts[label[i]].solid) body[i] = 0;
 
   const bend = 1.2 * D;                                // the tightest bend the glass takes
@@ -270,8 +317,9 @@ function maskStrokes(alpha, W, H, r, data = null) {
   const notBody = new Uint8Array(n);
   for (let i = 0; i < n; i++) notBody[i] = 1 - body[i];
   const insideBody = distanceField(notBody, W, H);
+  // (a pointed shape is outlined on its very edge: an inset loop would cut its points short)
   const inset = 0.8 * r, field = new Float32Array(n);
-  for (let i = 0; i < n; i++) field[i] = body[i] ? insideBody[i] - inset : -1;
+  for (let i = 0; i < n; i++) field[i] = body[i] ? insideBody[i] - (parts[label[i]].pointed ? 0 : inset) : -1;
   for (const loop of contours(field, W, H)) {
     if (length(loop, true) < Math.PI * NEON_PICTURE.hole * D) continue;
     strokes.push({points: smoothLoop(resampleLoop(loop, 1.5), photo ? 2 * passes : passes), closed: true,

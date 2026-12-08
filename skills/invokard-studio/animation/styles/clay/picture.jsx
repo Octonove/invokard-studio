@@ -386,9 +386,10 @@ function boardModel(picture, frame) {
   };
 }
 
-// A logo: its colours in relief on a plaque, as big as fits width x height (world units).
-function logoModel(picture, width, height) {
-  const P = CLAY_PICTURE, G = P.logoGrid;
+// A logo: its colours in relief on a plaque, as big as fits width x height (world units), modelled on G cells on its
+// long side.
+function logoModel(picture, width, height, G) {
+  const P = CLAY_PICTURE;
   const s = G / Math.max(picture.width, picture.height);
   const {data, alpha, W, H} = pixelsOf(clearedCanvas(picture, PICTURE.flood), [0, 0, picture.width, picture.height], s, 0);
   // a disc when the logo is about as wide as tall and its drawing keeps off the corners of its box (an emblem),
@@ -446,9 +447,11 @@ export function clayPicture(name, {frame = look.palette.cream} = {}) {
 
 // A logo of public/ (its file name) in relief on a plaque of clay as big as fits width x height (world units), made
 // once per file and size: call it through useAsset (../shared.js). Its colours as they are; the plaque in the colour
-// the logo had behind it (a logo on white: white), cream if it came cut out (dark if its drawing is pale).
-export function clayLogo(name, {width = 0.5, height = 0.5} = {}) {
-  return once(`logo|${name}|${width}|${height}`, async () => logoModel(await loadPicture(name).promise, width, height));
+// the logo had behind it (a logo on white: white), cream if it came cut out (dark if its drawing is pale). grid: the
+// cells on the logo's long side; a big plaque needs more for the small print of its logo to stay sharp.
+export function clayLogo(name, {width = 0.5, height = 0.5, grid = CLAY_PICTURE.logoGrid} = {}) {
+  return once(`logo|${name}|${width}|${height}|${grid}`,
+    async () => logoModel(await loadPicture(name).promise, width, height, grid));
 }
 
 // ---------------------------------------------------------------- drawing it

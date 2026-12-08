@@ -99,6 +99,7 @@ export function tubeHead(points, reveal, {curve, closed = false, corners = 0, ra
 // centred on `position`. reveal 0..1 draws its strokes one after another, each for a share of the time that matches
 // its length. A small closed loop (under `bare` metres round: a pepperoni, a key hole) is bent without electrodes,
 // whose return bends would turn it into a hook; so is a stroke marked {bare: true} (one that ends against another).
+// `on` is a value or a function (stroke index) => value, so the strokes can strike one by one like letters.
 const perimeter = (pts, closed) => pts.reduce((a, p, k) => (k < pts.length - 1 || closed
   ? a + Math.hypot(pts[(k + 1) % pts.length][0] - p[0], pts[(k + 1) % pts.length][1] - p[1]) : a), 0);
 const iconPlan = (icon, size, bare) => {
@@ -122,7 +123,8 @@ export function NeonIcon({icon, size = 1, position, rotation, color = look.color
   return (
     <group position={position} rotation={rotation}>
       {plan.map((p, k) => (
-        <NeonTube key={k} points={p.points} closed={p.closed} corners={p.corners} radius={radius} color={color} on={on}
+        <NeonTube key={k} points={p.points} closed={p.closed} corners={p.corners} radius={radius} color={color}
+          on={typeof on === 'function' ? on(k) : on}
           reveal={share(p, reveal)} glass={glass} intensity={intensity} core={core} mount={mount && !p.small}
           lights={lights && k < 4} spill={spill} spark={spark} wave={wave} />
       ))}
