@@ -1,5 +1,6 @@
 // The visual styles (paper, clay, neon, watercolor): each one is found by its import, and the Reference scene of its
-// example draws a real picture, the same in two renders and in the safe bundle mode.
+// example draws a real picture, the same in two renders and in the safe bundle mode. A logo and product photos of the
+// business are loaded and drawn by every style, and picture fields left empty change nothing.
 // Needs ffmpeg and Chrome or Edge (skipped otherwise). On a machine without a GPU, INVOKARD_TEST_GL=swangle.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -70,6 +71,58 @@ for (const id of STYLES) {
       delete process.env.INVOKARD_BUNDLE;
     }
     assert.ok(pixels(file('a')).equals(pixels(file('safe'))), `${id}: the safe bundle mode draws another frame`);
+  });
+}
+
+// A logo or a product photo of the business (styles/image.js and each style's picture code).
+const fixture = fileURLToPath(new URL('./fixtures/styles/src/pictures.jsx', import.meta.url));
+const pictures = fileURLToPath(new URL('../../../../examples/styles/pictures/src/index.jsx', import.meta.url));
+
+for (const style of ['Paper', 'Clay', 'Neon', 'Watercolor']) {
+  test(`${style.toLowerCase()}: picture fields left empty draw the scene exactly as without them`, {skip}, async () => {
+    const file = (n) => join(out, `pictures-${style}-${n}.png`);
+    await renderStills({entry: fixture, composition: `${style}Plain`, frames: [0], output: file('plain'), browser, timeoutMs: 120000});
+    await renderStills({entry: fixture, composition: `${style}Empty`, frames: [0], output: file('empty'), browser, timeoutMs: 120000});
+    assert.ok(pixels(file('plain')).equals(pixels(file('empty'))), `${style}: an empty picture field changed the frame`);
+  });
+}
+
+test('a picture that is not in public/ stops the render and says so', {skip}, async () => {
+  for (const composition of ['PaperMissing', 'NeonMissing']) {
+    const missing = renderStills({entry: fixture, composition, frames: [0], output: join(out, `${composition}.png`), browser});
+    await assert.rejects(missing, /The picture "nope\.(png|svg)" is not in public\//);
+  }
+});
+
+// The mean absolute difference (0-255) between two pictures of the same size, on their luma reduced to 54x68.
+const apart = (a, b) => {
+  const luma = (f) => [...spawnSync(ffmpeg, ['-v', 'error', '-i', f, '-vf', 'scale=54:68,format=gray', '-f', 'rawvideo', '-'],
+    {encoding: 'buffer'}).stdout];
+  const x = luma(a), y = luma(b);
+  return x.reduce((s, v, i) => s + Math.abs(v - y[i]), 0) / x.length;
+};
+
+// Each case: a composition of examples/styles/pictures, the frame, the props that draw pictures (the defaults: a JPG
+// logo on white, PNGs and WebPs with transparency, photos with a scene, an SVG) and the props that leave them out.
+const CASES = [
+  ['Paper', 59, {}, {logo: '', products: []}],
+  ['Clay', 99, {}, {product: '', logo: ''}],
+  ['Neon', 89, {}, {logo: '', photo: ''}],
+  ['Neon', 89, {logo: 'cafeteria-la-guera-logo.jpg', photo: ''}, {logo: '', photo: ''}],
+  ['Watercolor', 109, {}, {logo: '', product: ''}],
+];
+for (const [composition, frame, props, none] of CASES) {
+  const name = `${composition}${props.logo ? ` (${props.logo})` : ''}`;
+  test(`${name}: a logo and product photos are loaded and drawn, the same every time`, {skip}, async () => {
+    const file = (n) => join(out, `pictures-${composition}-${props.logo ? 'jpg-' : ''}${n}.png`);
+    const draw = (n, p) => renderStills({entry: pictures, composition, frames: [frame], output: file(n), props: p, browser,
+      timeoutMs: 180000});
+    await draw('with', props);
+    await draw('again', props);
+    await draw('without', none);
+    assert.ok(pixels(file('with')).equals(pixels(file('again'))), `${name}: two renders with the same pictures differ`);
+    const d = apart(file('with'), file('without'));
+    assert.ok(d > 4, `${name}: the pictures barely changed the frame (mean difference ${d.toFixed(2)})`);
   });
 }
 
