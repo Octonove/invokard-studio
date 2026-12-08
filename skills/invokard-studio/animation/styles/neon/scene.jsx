@@ -1,5 +1,6 @@
 // The night set every neon scene shares: blue-black air, haze, a brick wall, wet asphalt that mirrors the tubes,
-// a sodium street lamp, and a post chain of bloom (only what is brighter than 1 glows), vignette and fine grain.
+// a sodium street lamp, and a post chain of bloom (only what is brighter than 1 glows, by luminance or, at half weight,
+// by its brightest channel), vignette and fine grain.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
@@ -207,6 +208,11 @@ function Stage({camera, background, fog, exposure, toneMapping, bloom, grain, vi
     const pass = new UnrealBloomPass(new THREE.Vector2(s.width, s.height), bloom.strength, bloom.radius, bloom.threshold);
     // the glow close to the glass at full weight, the wide air glow scaled by haze (many tubes otherwise fog the frame)
     pass.compositeMaterial.uniforms.bloomFactors.value = [1.0, 0.8, 0.6, 0.4 * bloom.haze, 0.2 * bloom.haze];
+    // by luminance alone a pure red or blue tube is too dark to glow: count its brightest channel too, at half weight
+    const highPass = pass.materialHighPassFilter;
+    highPass.fragmentShader = highPass.fragmentShader.replace('float v = luminance( texel.xyz );',
+      'float v = max( luminance( texel.xyz ), 0.5 * max( texel.r, max( texel.g, texel.b ) ) );');
+    highPass.needsUpdate = true;
     composer.addPass(pass);
     const finish = new ShaderPass(GRAIN);
     composer.addPass(finish);

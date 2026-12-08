@@ -40,6 +40,12 @@ test('the four styles are installed with the engine', () => {
   assert.deepEqual(styleIds(), STYLES);
 });
 
+// styles/neon/scene.jsx rewrites this line of three's bloom shader so red and blue tubes glow; if it is gone, they don't.
+test('neon: the bloom shader still has the line the neon glow rewrites', async () => {
+  const {LuminosityHighPassShader} = await import('three/examples/jsm/shaders/LuminosityHighPassShader.js');
+  assert.ok(LuminosityHighPassShader.fragmentShader.includes('float v = luminance( texel.xyz );'));
+});
+
 test('importing a style that does not exist stops the build and lists the styles', {skip}, async () => {
   const entry = fileURLToPath(new URL('./fixtures/styles/src/missing.jsx', import.meta.url));
   const missing = renderStills({entry, composition: 'Missing', frames: [0], output: join(out, 'missing.png'), browser});

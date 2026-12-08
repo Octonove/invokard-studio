@@ -1,7 +1,7 @@
 # Neon style
 
 Night neon signs, rendered so they read like a photo taken in the street: bent glass tubes with a
-near-white core and a saturated halo, the glass still visible where the gas is off, clips and cables
+bright core and a saturated halo, the glass still visible where the gas is off, clips and cables
 behind, a brick wall lit by the tubes, a wet floor carrying long reflections and a faint haze in the air.
 
 Import from `invokard-studio/styles/neon`. Everything is a pure function of the frame number, so renders
@@ -108,7 +108,7 @@ One bent glass tube along a path.
 | `on` | `1` | gas brightness 0..1 (feed `flicker`, `hum`, `letterOn`) |
 | `reveal` | `1` | draw-on 0..1 along the tube; the head glows hot |
 | `glass` | `true` | show the unlit glass ahead of the cut; `false` = the tube appears as it is drawn |
-| `intensity`, `core` | `2.3`, `0.9` | emission and white core strength |
+| `intensity`, `core` | `2.3`, `0.9` | emission and hot core strength (the core is near-white for light colours; red, blue and violet keep their colour) |
 | `mount` | `true` | ends bend back into the wall with electrode boots; clips and posts behind |
 | `standoff`, `supportEvery` | `0.07`, `0.45` | distance from the wall, metres between clips |
 | `lights`, `spill` | `true`, `1` | coloured light on the wall, and its multiplier |
@@ -255,6 +255,9 @@ group) to place them in the scene.
   overlapping glows tint the whole picture green or yellow.
 - **Neutral tone mapping keeps the hue.** ACES shifts saturated pink and cyan towards white and orange.
   Use `'aces'` only for a deliberately filmic look.
+- **Red stays red, blue stays blue.** A white core turned a red tube pink and a blue one lilac, so dark
+  colours whiten less. They are too dark to pass the bloom threshold by luminance alone, so the glow also
+  counts a pixel's brightest channel at half weight. Without that line they would have no halo.
 - **Outline or centre line.** Bold sans fonts (Barlow Condensed, Anton, Bebas Neue, Inter 700) look best
   traced as outlines. Thin and script fonts (Caveat, light weights) must be bent along their centre line,
   which `stroke='auto'` does. If counters (the holes in A, B, O) close up, lower `outline`.

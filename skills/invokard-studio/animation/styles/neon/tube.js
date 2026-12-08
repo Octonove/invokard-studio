@@ -219,7 +219,8 @@ const MASKS = /* glsl */ `
 `;
 
 // The glass: frosted and clear-coated when off; when on, an emission that is white-hot where the tube faces you and
-// saturated towards its edges (that is what the bloom spreads into the halo).
+// saturated towards its edges (that is what the bloom spreads into the halo). Dark gases (red, blue, violet) whiten
+// less: a white core turns red into pink and blue into lilac.
 export function tubeMaterial() {
   const uniforms = {
     uReveal: {value: 1}, uGlass: {value: 1}, uOn: {value: 1}, uIntensity: {value: 5},
@@ -249,7 +250,8 @@ uniform vec3 uColor, uPaint, uWaveColor;`)
     float lit = neonMain * step(vArc.x, neonCut) * uOn * neonTail * neonWave;
     vec3 gas = mix(uColor, uWaveColor, neonBand);
     vec3 sat = gas * (0.35 + 0.65 * facing);
-    vec3 core = mix(gas, vec3(1.0), 0.8) * pow(facing, 7.0) * uCore;
+    float neonLum = dot(gas, vec3(0.2126, 0.7152, 0.0722));
+    vec3 core = mix(gas, vec3(1.0), 0.8 * smoothstep(0.05, 0.45, neonLum)) * pow(facing, 7.0) * uCore;
     totalEmissiveRadiance += (sat + core) * uIntensity * lit * (1.0 + 0.8 * neonBand);
     float tip = uTip > 0.0 ? smoothstep(neonCut - uTip, neonCut, vArc.x) * step(vArc.x, neonCut) : 0.0;
     totalEmissiveRadiance += vec3(1.0, 0.82, 0.62) * tip * uTipHeat * neonMain;
