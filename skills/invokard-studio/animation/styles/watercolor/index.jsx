@@ -18,9 +18,11 @@ import {continueRender, delayRender, useCurrentFrame} from 'invokard-studio';
 import {loadGoogleFont} from 'invokard-studio/google-fonts';
 import {ThreeCanvas} from 'invokard-studio/three';
 import {held, usePostProcessing} from '../shared.js';
+import {usePicture} from '../image.js';
+import {paintable, paintedAspect} from './picture.js';
 import {
-  BIRDS, MARGIN_COVER, NORMAL_DEPTH, PAINTED_TEXT, PAINT_FRAGMENT_BODY, PAINT_FRAGMENT_HEAD, PAINT_VERTEX_HEAD, PAINT_VERTEX_WORLD, SMOKE, TABLE_PASS, WASH,
-  WATERCOLOR_PASS,
+  BIRDS, MARGIN_COVER, NORMAL_DEPTH, PAINTED_IMAGE, PAINTED_TEXT, PAINT_FRAGMENT_BODY, PAINT_FRAGMENT_HEAD, PAINT_VERTEX_HEAD, PAINT_VERTEX_WORLD, SMOKE,
+  TABLE_PASS, WASH, WATERCOLOR_PASS,
 } from './shaders.js';
 
 // ------------------------------------------------------------------ the look
@@ -158,6 +160,12 @@ const multiplyBlend = {
   // glaze: the destination is multiplied by the transmittance, and its alpha (1 - granulation) likewise
   blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor,
   blendSrcAlpha: THREE.DstAlphaFactor, blendDstAlpha: THREE.ZeroFactor,
+};
+// paper over what is there by the source alpha (colour and alpha alike): the margin cover, a picture's reserve
+const paperBlend = {
+  depthTest: false, depthWrite: false,
+  blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.SrcAlphaFactor,
+  blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
 };
 const useFrameSize = (u) => {
   const {size, gl} = useThree();
@@ -380,6 +388,112 @@ export function PaintedText({
   return fullFrame({renderOrder: 1100 + layer, material});
 }
 
+// ------------------------------------------------------------------ a picture painted (a logo, a product photo)
+
+// A picture of public/ (a logo, a product photo) painted on the sheet: the paint under it is lifted back to the paper
+// (its shape and a thin rim, as masking fluid leaves, and `lift` of the paint in an area `halo` px round it), then the
+// picture is laid in as washes, with pigment pooled at its edges, that the pass wobbles, edges and granulates like the
+// rest. A photo with a scene behind it is painted as a vignette: it fades out inside a strip of paper kept round it, under
+// a light glaze of `ground` that ties it to the palette. A pale picture (a white logo) is left as paper inside a patch of
+// `ground` (at least 14 px round it), painted round it.
+//   src        a file of public/ ('logo.png', 'ejemplos/tarta.webp'); or picture: one already loaded with usePicture
+//   box        [x, y, width, height] px of the frame (top-left origin): the picture is fitted in it keeping its painted
+//              aspect (paintedAspect) and placed by align ([0..1, 0..1], 0 = left / top)
+//   reveal     0..1: the paint arrives. sweep: left to right with a wet front, like a written line (a logo); otherwise it
+//              blooms from `from` (uv of the picture, y up): a light first wash, then the details
+//   simplify   0..1: flattens a photo into patches of colour (0 keeps a logo exact). whites: a photo's whites are left as
+//              paper and its blacks softened (a product)
+//   shadow     0..1: the scene's light on it (a glaze over its left side) and its shadow at its foot (a product standing;
+//              a vignette keeps the light of its photo)
+//   pencil, sketch   strength of a pencil sketch of its outline and its progress 0..1 (draw it before the paint); a
+//              picture with a sketch also hides the pencil underdrawing of what it covers, and is outlined in it (but
+//              a vignette)
+//   halo, lift the lifted area round it (px; 0 = only the rim) and how much of the paint it lifts (0..1)
+//   crisp      no wet-in-wet bleeding in or out of it (it still wobbles and pools); layer: order of several pictures
+// Drawn after the margin cover and before the texts, so a picture may stand over the ragged border of the painting.
+// Returns nothing while the picture loads: the frame waits for it (usePicture).
+export function PaintedImage({
+  src = null, picture: given = null, box = [60, 300, 960, 300], align = [0.5, 0.5], halo = 0, lift = 0.85,
+  ground = look.pigments.paynesGrey,
+  simplify = 0, whites = false, strength = 1, granulation = 0.35, crisp = false, reveal: progress = 1, sweep = false,
+  from = [0.5, 0.3], shadow = 0, pencil = 0, sketch = 1, seed = 0, layer = 0,
+}) {
+  const {size: frame, gl} = useThree();
+  const loaded = usePicture(given ? null : src);
+  const picture = given || loaded;
+  const unit = (Math.min(frame.width, frame.height) * gl.getPixelRatio()) / 1080;
+  const [bx, by, bw, bh] = box;
+  const [ax, ay] = align;
+  const standing = shadow > 0;
+  const area = picture && picture.light ? Math.max(halo, 14) : halo;
+  const drawn = useMemo(() => {
+    if (!picture) return null;
+    const aspect = paintedAspect(picture);
+    const w = Math.min(bw, bh * aspect), h = w / aspect;
+    const pad = Math.ceil(Math.max(area * 2 + 8, standing ? w * 0.16 : 0, picture.kind === 'photo' ? 48 : 0));
+    const canvases = paintable(picture, {rw: w, rh: h, pad, texel: unit, simplify, halo: area});
+    const color = new THREE.CanvasTexture(canvases.color);
+    color.colorSpace = THREE.SRGBColorSpace;
+    const mask = new THREE.CanvasTexture(canvases.mask);
+    mask.colorSpace = THREE.NoColorSpace;
+    mask.generateMipmaps = false;
+    mask.minFilter = THREE.LinearFilter;
+    return {color, mask, x: bx + (bw - w) * ax, y: by + (bh - h) * ay, w, h, pad, tw: canvases.width, th: canvases.height,
+      reach: canvases.reach};
+  }, [picture, bx, by, bw, bh, ax, ay, area, standing, simplify, unit]);
+  useLayoutEffect(() => () => { if (drawn) { drawn.color.dispose(); drawn.mask.dispose(); } }, [drawn]);
+  const [paint, cover, eraser] = useMemo(() => {
+    const u = {
+      tColor: {value: null}, tMask: {value: null}, uBox: {value: new THREE.Vector4()}, uSize: {value: new THREE.Vector2()},
+      uTexel: {value: new THREE.Vector2()}, uRect: {value: new THREE.Vector4()}, uFrom: {value: new THREE.Vector2()},
+      uReach: {value: 8}, uHalo: {value: 0}, uLift: {value: 0.85}, uReveal: {value: 1}, uSketch: {value: 1}, uSweep: {value: 0}, uSeed: {value: 0}, uStrength: {value: 1},
+      uGran: {value: 0.35}, uCrisp: {value: 0}, uVignette: {value: 0}, uWhites: {value: 0}, uLight: {value: 0},
+      uShadow: {value: 0}, uPencil: {value: 0},
+      uGround: {value: new THREE.Vector3()}, uShade: {value: new THREE.Vector3()}, uGraphite: {value: new THREE.Vector3()},
+    };
+    // the two draws share every uniform but uReserve
+    const shader = {vertexShader: PAINTED_IMAGE.vertexShader, fragmentShader: PAINTED_IMAGE.fragmentShader, transparent: true};
+    return [
+      new THREE.ShaderMaterial({uniforms: {...u, uReserve: {value: 0}}, ...shader, ...multiplyBlend}),
+      new THREE.ShaderMaterial({uniforms: {...u, uReserve: {value: 1}}, ...shader, ...paperBlend}),
+      // drawn into the normals of the pencil pass only (see NormalDepthPass)
+      new THREE.ShaderMaterial({uniforms: {tMask: u.tMask, uBox: u.uBox, uSize: u.uSize, uRect: u.uRect,
+        uVignette: u.uVignette, uSeed: u.uSeed}, vertexShader: PAINTED_IMAGE.vertexShader,
+      fragmentShader: PAINTED_IMAGE.eraser, blending: THREE.NoBlending, depthTest: false, depthWrite: false}),
+    ];
+  }, []);
+  useLayoutEffect(() => () => { paint.dispose(); cover.dispose(); eraser.dispose(); }, [paint, cover, eraser]);
+  if (!drawn) return null;
+  const u = paint.uniforms;
+  const {x, y, w, h, pad} = drawn;
+  const W = w + pad * 2, H = h + pad * 2;
+  u.tColor.value = drawn.color; u.tMask.value = drawn.mask;
+  u.uBox.value.set((x - pad) / frame.width, 1 - (y + h + pad) / frame.height, (x + w + pad) / frame.width,
+    1 - (y - pad) / frame.height);
+  u.uSize.value.set(W, H);
+  u.uTexel.value.set(1 / drawn.tw, 1 / drawn.th);
+  u.uRect.value.set(pad / W, pad / H, (pad + w) / W, (pad + h) / H);
+  u.uFrom.value.set(...from);
+  u.uReach.value = drawn.reach; u.uHalo.value = area; u.uLift.value = lift;
+  u.uReveal.value = progress; u.uSketch.value = sketch; u.uSweep.value = sweep ? 1 : 0; u.uSeed.value = seed;
+  u.uStrength.value = strength; u.uGran.value = granulation; u.uCrisp.value = crisp ? 1 : 0;
+  u.uVignette.value = picture.kind === 'photo' ? 1 : 0; u.uWhites.value = whites ? 1 : 0; u.uLight.value = picture.light ? 1 : 0;
+  u.uShadow.value = shadow; u.uPencil.value = pencil;
+  u.uGround.value.copy(density(ground)); u.uShade.value.copy(density(look.shadow)); u.uGraphite.value.copy(density(look.pencilColor));
+  return (
+    <>
+      {fullFrame({renderOrder: 1060 + layer * 2, material: cover})}
+      {fullFrame({renderOrder: 1061 + layer * 2, material: paint})}
+      {pencil > 0 ? (
+        <mesh frustumCulled={false} visible={false} material={eraser}
+          userData={{watercolorPencilEraser: true, watercolorNoShadow: true}}>
+          <planeGeometry args={[2, 2]} />
+        </mesh>
+      ) : null}
+    </>
+  );
+}
+
 // ------------------------------------------------------------------ the scene and its pass
 
 // Renders the view normals and depth of the visible scene (reveals ignored) for the pencil underdrawing.
@@ -393,8 +507,11 @@ class NormalDepthPass extends Pass {
   }
   setSize(w, h) { this.target.setSize(w, h); }
   render(renderer) {
-    const hidden = [];
-    this.scene.traverse((o) => { if (o.visible && o.userData.watercolorNoPencil) { o.visible = false; hidden.push(o); } });
+    const hidden = [], erasers = [];
+    this.scene.traverse((o) => {
+      if (o.visible && o.userData.watercolorNoPencil) { o.visible = false; hidden.push(o); }
+      if (o.userData.watercolorPencilEraser) erasers.push(o);
+    });
     const {scene} = this;
     const override = scene.overrideMaterial, background = scene.background, autoShadow = renderer.shadowMap.autoUpdate;
     renderer.getClearColor(this.clear);
@@ -404,6 +521,13 @@ class NormalDepthPass extends Pass {
     renderer.setClearColor(0x8080ff, 1);
     renderer.clear();
     renderer.render(scene, this.camera);
+    // a picture painted over the scene (PaintedImage) hides the pencil of what it covers, and gets its own outline
+    if (erasers.length) {
+      const autoClear = renderer.autoClear;
+      renderer.autoClear = false;
+      for (const o of erasers) { o.visible = true; renderer.render(o, this.camera); o.visible = false; }
+      renderer.autoClear = autoClear;
+    }
     scene.overrideMaterial = override; scene.background = background; renderer.shadowMap.autoUpdate = autoShadow;
     renderer.setClearColor(this.clear, alpha);
     for (const o of hidden) o.visible = true;
@@ -505,11 +629,7 @@ const Painter = ({options, frame}) => {
 const MarginCover = ({margin, seed}) => {
   const material = useMemo(() => new THREE.ShaderMaterial({
     uniforms: {uRes: {value: new THREE.Vector2()}, uUnit: {value: 1}, uSeed: {value: 0}, uMargin: {value: new THREE.Vector4()}},
-    vertexShader: MARGIN_COVER.vertexShader, fragmentShader: MARGIN_COVER.fragmentShader,
-    depthTest: false, depthWrite: false, transparent: true,
-    // paper over what is there by the cover amount (colour and alpha alike)
-    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.SrcAlphaFactor,
-    blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
+    vertexShader: MARGIN_COVER.vertexShader, fragmentShader: MARGIN_COVER.fragmentShader, ...paperBlend, transparent: true,
   }), []);
   useLayoutEffect(() => () => material.dispose(), [material]);
   const u = material.uniforms;
@@ -597,3 +717,5 @@ export {
   Hill, House, Tree, Figure, Boat, River, SunDisc, hillHeight, Sea, Mountain, Pine, Forest, OliveTree, PalmTree, Lighthouse, Building,
 } from './pieces.jsx';
 export {LANDSCAPES, Landscape, landscape} from './landscapes.jsx';
+export {paintedAspect} from './picture.js';
+export {PICTURE, isPictureFile, usePicture} from '../image.js';

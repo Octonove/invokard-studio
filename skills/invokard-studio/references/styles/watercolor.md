@@ -222,6 +222,37 @@ front; the pass then wobbles, edges and granulates it like any wash. It always f
 context): the largest size from `size` to `minSize` on one line, then on two lines split where they balance best, and
 only then below `minSize`. It returns `{px, lines, width, height, ascent}` and never overflows the box.
 
+### `<PaintedImage>`: a logo or a product photo, painted
+
+A file of `public/` (PNG, JPG, WebP or SVG) painted on the sheet (inside `<WatercolorScene>`). It is loaded and its
+plain background taken out by `styles/image.js` (`usePicture`, re-exported here with `PICTURE` and
+`isPictureFile`; thresholds in `paper.md`, «Pictures»). First the paint under it is lifted back to the paper: its shape
+and a thin rim, as masking fluid leaves, and part of the paint in an area round it. Then the picture is laid in as
+washes, with pigment pooled at its edges and never quite even, and the pass wobbles, edges and granulates it like the
+rest. A pale picture (a white logo) is left as paper inside a patch of `ground`. A photo with a scene behind it is
+painted as a vignette: it fades out inside a strip of paper kept round it, whose border wanders like a wash painted
+round a shape, under a light glaze of `ground` that ties it to the palette.
+
+| Prop | Default | What it does |
+|---|---|---|
+| `src` · `picture` | `null` | a file of `public/` (`'logo.png'`, `'products/cake.webp'`), or a picture already loaded with `usePicture` (to lay it out by its aspect first) |
+| `box`, `align` | `[60, 300, 960, 300]`, `[0.5, 0.5]` | `[x, y, width, height]` px of the frame (top-left origin): the picture is fitted in it keeping its painted aspect (`paintedAspect`) and placed by `align` (0 = left / top) |
+| `reveal`, `sweep`, `from` | `1`, `false`, `[0.5, 0.3]` | 0..1: the paint arrives. `sweep`: left to right with a wet front, like a written line (a logo); otherwise it blooms from `from` (uv of the picture, y up): a light first wash, then the details |
+| `simplify` | `0` | 0..1 flattens a photo into patches of colour (an edge-keeping filter weighted by coverage, then a light blur); 0 keeps a logo exact. A cut-out product reads well at 0.7, a photo with its scene at 0.45 |
+| `whites`, `strength` | `false`, `1` | a product's whites are left as paper and its blacks softened; the amount of pigment |
+| `halo`, `lift` | `0`, `0.85` | the lifted area round it (px; 0 = only the rim) and how much of the paint there it lifts |
+| `ground` | Payne's grey | the patch round a pale picture (at least 14 px), and the glaze over a vignette |
+| `shadow` | `0` | 0..1: the scene's light on a cut-out (a glaze over its left side) and its shadow at its foot (a product standing) |
+| `pencil`, `sketch` | `0`, `1` | strength of a pencil sketch of its outline and main changes of tone, and its progress 0..1 (draw it before the paint). With `pencil` the pencil underdrawing of what it covers goes, and it is outlined in it |
+| `granulation`, `crisp` | `0.35`, `false` | granulation of its pigment; `crisp`: no wet-in-wet bleeding in or out of it (a logo stays legible) |
+| `seed`, `layer` | `0`, `0` | pattern; order between several pictures |
+
+It is drawn after the margin cover and before the texts (render order 1060 + 2 × `layer`), so a product may stand on
+the ragged border of the painting. While the file loads it returns nothing and the frame waits. `paintedAspect(picture)`
+is the aspect it is painted at: a photo is cropped round its centre to between 3:4 and 7:5, a cut-out keeps its own.
+`picture.js` holds the preparation (`paintable`: the colour on white and a mask with the coverage, a ramp round the
+shape and the depth inside it, cached per size).
+
 ### Landscapes
 
 Whole places that paint themselves, made of the pieces above, for a 9:16 frame. The upper part is left to the sky (room
@@ -343,6 +374,16 @@ the paper under it), a pigment `table.drop` on `place.drop` before the sky, then
 and for the phrase and the small line under the painting (`crisp` for the small one). See
 `work/styles/watercolor/plantilla/src/acuarela/` for the whole template.
 
+**The business's logo and product in that ad.** The logo goes with the name over the sky: on its left when it is not
+wide (under 1.9 : 1, up to 250 px high, 24 px in from the ragged border), above it when it is wide (up to 125 × 760 px,
+the name taking the height left), in its place when there is no name; `halo={18} crisp sweep`, painted in the ink of
+the texts right after the name. The product stands on the lower edge of the painting, centred (`box={[320, 868, 440, 340]}
+align={[0.5, 1]}`), sketched in pencil first (`pencil={0.35}`, `sketch` over frames 86–112) and painted with the
+foreground (`reveal(frame, 100, 64)`, `shadow={1}`, `whites`, `simplify={0.7}`, `ground` the sky colour). A photo with
+its scene is a vignette a little larger and less simplified (`[250, 830, 580, 390]`, `simplify={0.45}`), whose paper
+opens onto the paper under the painting. Keep both clear of the place's silhouettes: they start at y ≈ 600 and the sun
+sits near (858, 800).
+
 ## Rules and traps (each one from a real render)
 
 - **Clearing the render target to alpha 0 turned the empty paper black.** The renderer premultiplies the clear colour, so
@@ -398,6 +439,25 @@ and for the phrase and the small line under the painting (`crisp` for the small 
 - **Module-level code in a piece file cannot read `look`.** `index.jsx` re-exports `pieces.jsx` and `landscapes.jsx`,
   which import from it: at load time `look` is still undefined there (`Cannot read properties of undefined`). Read
   `look.pigments.x` inside components, never into a top-level constant.
+- **A shader that does not compile draws nothing, silently.** The engine reports page errors, not console ones, so a
+  `PaintedImage` with a variable named `patch`, `cast` or `half` (reserved words in GLSL ES 3.00, like `sample`,
+  `filter`, `input`, `output`, `common`, `inline`) rendered as if it were not there. When a new piece shows nothing,
+  check its identifiers first.
+- **The pencil of the place crossed the product.** The underdrawing comes from the normals and depth of the 3D scene,
+  so the outline of a sailing boat behind a vignette showed through the photo. A picture with `pencil` draws a flat card
+  into that pass where it is (a vignette: its paper), which erases what it covers and outlines it.
+- **That card cannot fade.** Blended in softly, it left a grey band of pencil round the photo: the edge finder compares
+  normals as unit vectors and depths relatively, so any mix of two of them reads as an edge. The card is hard and has
+  the exact shape of the paper kept; its outline lies on the border of the wash, where a pencil line belongs.
+- **A photo painted with its scene over the place read as a smudge.** Faded straight into the sea, its colours mixed
+  with the water into mud; with a torn white border it looked like a photo stuck on. A strip of paper of changing
+  width between the photo and the wash, with a border that wanders in wide waves (no fine fraying), reads as a vignette.
+- **A pale patch round a logo looked like a sticker.** Lifting the whole area evenly gave a white label with a torn
+  edge. Two levels read as blotted paper: a thin rim of clean paper round the shape, then a soft, wandering area where
+  85 % of the paint is lifted.
+- **Simplifying a photo left blocks.** An edge-keeping filter on a cut-out took the transparent pixels as colour and
+  printed squares on the edges; weighted by coverage, followed by one light blur, it gives patches of colour. Two
+  blurs made it mush.
 - **Determinism.** The same frame rendered twice, and with `INVOKARD_BUNDLE=safe`, gives identical PNGs (checked pixel by
   pixel). Boil measured on the MP4: mean change 0.65/255 between boil drawings, 0.01/255 between held frames. In Pueblo a
   frame rendered after others in the same tab differed from its fresh still in 1 pixel by 1/255 (inside a smoke plume).
@@ -409,7 +469,8 @@ Measured on an RTX 3090 (24 threads), 1080×1920, `render --concurrency 2`: 210 
 procedural noises per pixel; shadows render a 2048² map per frame.
 
 The `acuarela` template (a landscape, three texts, `marginUnderText`, `reserve={false}`): 300 frames in 33–34 s with
-`render --concurrency 2`, **0.11 s per frame**.
+`render --concurrency 2`, **0.11 s per frame**. With a logo and a product: 34 s against 32 s
+without them; preparing a picture (decoding, background, simplifying) is done once per render.
 
 Pueblo (6 houses, 8 trees, river, boat, birds, smoke, snow, table): 555 frames as JPEG stills in two processes of one
 tab each, 18.6 s wall (**0.034 s per frame of wall time**, ~0.067 s per frame in each tab); the MP4 with

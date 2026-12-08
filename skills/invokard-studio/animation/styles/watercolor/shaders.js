@@ -624,6 +624,158 @@ export const PAINTED_TEXT = {
   `,
 };
 
+// ------------------------------------------------------------------ a painted picture (a logo, a product photo)
+
+// The picture is a colour (over white) and a mask drawn once on canvases (picture.js). The same quad is drawn twice:
+// first as the reserve (uReserve 1: paper laid over what is there: the picture's own shape and a thin rim, plus a lifted
+// area of uHalo px round it, or for a photo the vignette, fading as the paint does), then as the paint, multiplied over it: the picture's
+// densities laid in as a light first wash and then its details (or written left to right with a wet front: uSweep), with
+// pigment pooled at its edges, a pale picture left as paper in a patch of ground colour, the scene's light and shadow,
+// and a pencil sketch under it all. The pass then wobbles, edges and granulates it like every other wash.
+// The paper kept round a photo painted as a vignette (the paint and its pencil eraser use it). shape: 0 at the middle of
+// the picture, 1 on its rounded rectangle grown by grow px. paperKept: 1 inside a border that wanders in wide waves, as
+// when a wash is painted round a shape, leaving a strip of paper of changing width round the photo, which fades out in it.
+const GLSL_VIGNETTE = /* glsl */ `
+  float shape(vec2 p, vec2 r0, vec2 r1, float grow) {
+    vec2 d = abs(p - (r0 + r1) * 0.5) / ((r1 - r0) * 0.5 + grow);
+    return pow(pow(d.x, 4.0) + pow(d.y, 4.0), 0.25);
+  }
+  float paperKept(vec2 p, vec2 q, vec2 r0, vec2 r1) {
+    return 1.0 - smoothstep(0.99, 1.01, shape(p, r0, r1, 12.0) + fbm(vec3(q / 90.0, 39.0), 3) * 0.08);
+  }
+`;
+
+export const PAINTED_IMAGE = {
+  vertexShader: PAINTED_TEXT.vertexShader,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tColor, tMask;
+    uniform vec2 uSize;            // the quad in px
+    uniform vec2 uTexel;           // one texel in uv of the quad
+    uniform vec4 uRect;            // the picture inside the quad: x0, y0, x1, y1 (uv of the quad, y up)
+    uniform vec2 uFrom;            // where the paint blooms from (uv of the picture, y up)
+    uniform float uReach;          // px at which the mask's green reaches 0 (distance from the picture)
+    uniform float uHalo, uLift;    // the lifted area round the picture: its size (px) and how much paint it lifts
+    uniform float uReveal, uSketch, uSweep, uSeed, uStrength, uGran, uCrisp, uVignette, uWhites, uLight, uShadow, uPencil;
+    uniform float uReserve;        // 1: this draw is the reserve (paper), 0: the paint
+    uniform vec3 uGround, uShade, uGraphite;     // densities: the patch round a pale picture, shadows, pencil
+    varying vec2 vUv;
+    ${GLSL_NOISE}
+    float lum3(vec3 d) { return (d.r + d.g + d.b) / 3.0; }
+    vec3 dens(vec3 c) { return -log(clamp(c, 0.002, 1.0)); }
+
+    // How far the paint has got: x = 1 behind its front, y = wet (just behind it). lead (px) moves the front ahead.
+    vec2 arrived(vec2 p, vec2 q, float progress, float lead) {
+      if (progress <= 0.0) return vec2(0.0);
+      if (progress >= 1.0) return vec2(1.0, 0.0);
+      float drying = 1.0 - smoothstep(0.8, 1.0, progress);
+      if (uSweep > 0.5) {
+        float x = p.x + (fbm(vec3(q / 28.0, 3.0), 3) * 0.6 + (p.y / uSize.y - 0.5) * 0.5) * 60.0;
+        float f = mix(-90.0, uSize.x + 90.0, progress) + lead;
+        return vec2(smoothstep(f + 5.0, f - 5.0, x), smoothstep(f - 80.0, f, x) * drying);
+      }
+      vec2 o = mix(uRect.xy, uRect.zw, uFrom) * uSize;
+      float maxR = max(max(length(o), length(uSize - o)), max(length(vec2(o.x, uSize.y - o.y)), length(vec2(uSize.x - o.x, o.y))));
+      float r = length(p - o) + fbm(vec3(q / 60.0, 5.0), 4) * 0.2 * maxR;
+      float f = progress * maxR * 1.25 + lead;
+      return vec2(smoothstep(f, f - 8.0, r), smoothstep(f - 0.12 * maxR, f, r) * drying);
+    }
+
+    ${GLSL_VIGNETTE}
+    // a photo painted as a vignette fades out over its outer third, frayed like the end of brush strokes, inside the
+    // paper kept for it
+    float vignette(vec2 p, vec2 q, vec2 r0, vec2 r1) {
+      float n = fbm(vec3(q / 70.0, 31.0), 4) * 0.1 + fbm(vec3(q / 18.0, 33.0), 3) * 0.05 + vnoise(vec3(q / 5.0, 35.0)) * 0.012;
+      return 1.0 - smoothstep(0.62, 0.9, shape(p, r0, r1, 0.0) + n);
+    }
+
+    void main() {
+      vec2 p = vUv * uSize, q = p + uSeed * 41.0;
+      vec4 mk = texture2D(tMask, vUv);
+      float a = mk.r;
+      vec2 r0 = uRect.xy * uSize, r1 = uRect.zw * uSize;
+      // a bloom lays its first wash fast and its details after it; a sweep is one stroke
+      float first = uSweep > 0.5 ? uReveal : min(uReveal * 1.6, 1.0);
+      // distance to the picture: a thin rim of paper is kept round it (as masking fluid leaves), and the area of uHalo
+      // px round it, with a soft wandering edge, is lifted (or, round a pale picture, painted with the ground colour)
+      float dist = (1.0 - mk.g) * uReach;
+      float rim = 1.0 - smoothstep(2.0, 3.5, dist + vnoise(vec3(q / 5.0, 15.0)) * 0.8);
+      float area = uHalo > 0.0
+        ? 1.0 - smoothstep(-6.0, 6.0, dist - uHalo - fbm(vec3(q / 34.0, 13.0), 3) * 0.45 * uHalo) : 0.0;
+      if (uReserve > 0.5) {
+        float cover = uVignette > 0.5 ? paperKept(p, q, r0, r1)
+          : max(rim, area * (uLight > 0.5 ? 1.0 : uLift));
+        cover *= arrived(p, q, first, 40.0).x;
+        if (cover <= 0.002) discard;
+        gl_FragColor = vec4(1.0, 1.0, 1.0, cover);
+        return;
+      }
+      float fade = uVignette > 0.5 ? vignette(p, q, r0, r1) : 1.0;
+      vec2 now = arrived(p, q, first, 0.0);
+      vec3 D = dens(texture2D(tColor, vUv).rgb);
+      if (uSweep < 0.5) {
+        // under the details, a light wash of the main colours (the blurred picture)
+        vec3 Dw = dens(texture2D(tColor, vUv, 3.0).rgb) * 0.6;
+        D = mix(Dw, D, arrived(p, q, (uReveal - 0.3) / 0.7, 0.0).x);
+      }
+      // a product's whites are left as paper, and watercolour never gets as dark as a photo's blacks
+      if (uWhites > 0.5) D = 3.0 * (1.0 - exp(-D * smoothstep(0.03, 0.12, lum3(D)) / 3.0));
+      // pigment pools where a wash dries at the edges of the shapes (not at the soft border of a vignette); and it is
+      // never even inside a wash
+      float pool = uVignette > 0.5 ? 0.0 : pow(1.0 - mk.b, 2.0);
+      D *= (1.0 + 0.55 * pool * (0.7 + 0.6 * vnoise(vec3(q / 16.0, 35.0)))) * (1.0 + 0.2 * fbm(vec3(q / 45.0, 37.0), 3));
+      D *= fade * uStrength * now.x;
+      float pic = a * fade * now.x;
+      float ground = uLight * area * (1.0 - a * fade) * now.x;
+      D += uGround * ground;
+      // a light glaze of the ground colour over a vignette ties the photo to the palette of the painting
+      if (uVignette > 0.5) D += uGround * 0.1 * fade * now.x;
+      D *= 1.0 + 0.45 * now.y;
+      // the scene's light: a glaze over the side away from the sun, and a shadow on the ground at its foot (a vignette
+      // keeps the light of its photo)
+      if (uShadow > 0.0 && uVignette < 0.5) {
+        float w = r1.x - r0.x, h = r1.y - r0.y;
+        D += uShade * 0.3 * uShadow * (1.0 - smoothstep(0.0, 0.6, (p.x - r0.x) / w)) * pic;
+        vec2 e = (p - vec2(r0.x + w * 0.4, r0.y + h * 0.01)) / vec2(w * 0.5, max(h * 0.06, 8.0));
+        float onGround = 1.0 - smoothstep(0.5, 1.0, length(e) + fbm(vec3(q / 18.0, 17.0), 3) * 0.2);
+        D += uShade * 0.8 * uShadow * onGround * (1.0 - a * fade) * now.x;
+      }
+      // the pencil sketch drawn first: the outline and the main changes of tone, with a slight tremor
+      if (uPencil > 0.0 && uSketch > 0.0) {
+        vec2 j = vec2(vnoise(vec3(q / 40.0, 21.0)), vnoise(vec3(q / 40.0, 23.0))) * 1.2 * uTexel;
+        vec2 ox = vec2(uTexel.x * 1.5, 0.0), oy = vec2(0.0, uTexel.y * 1.5);
+        float ax = texture2D(tMask, vUv + j + ox).r - texture2D(tMask, vUv + j - ox).r;
+        float ay = texture2D(tMask, vUv + j + oy).r - texture2D(tMask, vUv + j - oy).r;
+        float lx = lum3(texture2D(tColor, vUv + j + ox).rgb - texture2D(tColor, vUv + j - ox).rgb);
+        float ly = lum3(texture2D(tColor, vUv + j + oy).rgb - texture2D(tColor, vUv + j - oy).rgb);
+        float edge = smoothstep(0.3, 0.75, (length(vec2(ax, ay)) + 0.9 * length(vec2(lx, ly))) * fade);
+        D += uGraphite * uPencil * edge * arrived(p, q, uSketch, 0.0).x * (0.6 + 0.4 * vnoise(vec3(q / 9.0, 25.0)));
+      }
+      if (max(D.r, max(D.g, D.b)) <= 0.0005) discard;
+      float m = clamp(pic + ground, 0.0, 1.0);
+      float al = 1.0 - uGran * m;
+      // crisp: a negative alpha keeps the wet-in-wet bleeding out of it (a logo stays legible)
+      gl_FragColor = vec4(exp(-D), uCrisp > 0.5 && m > 0.002 ? -al : al);
+    }
+  `,
+  // drawn into the normals and depth of the pencil pass: a flat card in front of the scene where the picture is (a
+  // vignette: the paper kept for it), so the pencil lines of what it covers go and its outline is drawn
+  eraser: /* glsl */ `
+    uniform sampler2D tMask;
+    uniform vec2 uSize;
+    uniform vec4 uRect;
+    uniform float uVignette, uSeed;
+    varying vec2 vUv;
+    ${GLSL_NOISE}
+    ${GLSL_VIGNETTE}
+    void main() {
+      vec2 p = vUv * uSize;
+      float on = uVignette > 0.5 ? paperKept(p, p + uSeed * 41.0, uRect.xy * uSize, uRect.zw * uSize) : texture2D(tMask, vUv).r;
+      if (on < 0.35) discard;
+      gl_FragColor = vec4(0.5, 0.5, 1.0, 0.2);
+    }
+  `,
+};
+
 // ------------------------------------------------------------------ the margin as a paper cover (texts stay over it)
 
 // Clean paper laid over the scene outside the margin, with the same ragged border the pass draws, before the texts.
