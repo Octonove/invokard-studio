@@ -138,6 +138,58 @@ Write your own the same way.
 | `becomes(frame, {at, frames 75, steps 5, seed})` | `{form, parts, lift, squash}`: a ball turning into something from `at`: pressed flat (first 12 %), pulled up (12-24 %), moulded in `steps` uneven pushes with holds (24-70 %), details on (62-88 %), a little bounce. Feed it to `ClayProduct` (`form`, `parts`, `lift`, `squash`) |
 | `easeIn`, `easeOut`, `easeInOut`, `easeBack` | curves; `easeBack` ends with a small overshoot (a piece popping into place), clamped to 0…1 |
 
+### A product or a logo of the business: `clayPicture()`, `clayLogo()`, `<ClayPicture>`
+
+A picture of `public/` (PNG with or without transparency, JPG, WebP or SVG) modelled in clay the way a hand would:
+its silhouette pressed out with a round edge and its colours pressed on as a few flat patches. It is slow (pixels and
+distance fields), so it is made once and the frame is held meanwhile: call it through `useAsset` and return before the
+scene until it has a value (a `ThreeCanvas` must not be waiting for anything; see `useAsset` in `references/styles.md`, «Your logo and product photos»).
+
+```jsx
+import {clayLogo, clayPicture, ClayPicture, becomes, useAsset} from 'invokard-studio/styles/clay';
+
+const pic = useAsset(`clay:${file}`, () => clayPicture(file, {frame: accent}));
+const plaque = useAsset(`clay-logo:${logo}`, () => clayLogo(logo, {width: 0.6, height: 0.68}));
+if (!pic || !plaque) return null;                   // before the <ClayScene>: the frame waits for them
+const t = becomes(f, {at: 30, frames: 75});
+// <ClayPicture picture={pic} form={t.form} parts={t.parts} lift={t.lift} squash={t.squash}
+//   position={[x, 0, 0]} scale={0.82 / pic.size[1]} />
+// <ClayPicture picture={plaque} parts={p} position={[x, 0, z]} rotation={[0, -0.22, 0]} />
+```
+
+- `clayPicture(name, {frame})` resolves to a model. `kind: 'product'` for a picture with a transparent or a plain
+  background (taken out): `size` in units where its long side is 1, so scale it like a catalogue product (a number
+  `scale` keeps the clay relief at world size). `kind: 'board'` for a photo with a scene: a board with a border in
+  `frame` (cream by default) and the photo on it in patches of its colours. `color` is the clay it grows from: the
+  photo's most used colour, or the board's border.
+- `clayLogo(name, {width 0.5, height 0.5})` resolves to `kind: 'plaque'`: the logo's colours in relief, one layer per
+  colour, on a plaque as big as fits `width` x `height` world units. A disc when the logo is about square (0.8-1.25)
+  and its drawing keeps off the corners of its box (an emblem), else a box with round corners. The plaque takes the
+  colour the logo had behind it (a logo on white: white); cream if it came cut out, dark if its drawing is pale.
+- `<ClayPicture picture form parts ball boil step frame seed contact …placement>` works like `ClayProduct`. `form`
+  0…1 grows it from `ball` (a plaque is always whole): until 1 it is a smoothed star-shaped hull of the silhouette, and
+  at 1 the exact piece appears. `parts` 0…1 presses the patches on one by one, biggest first, once it is whole. The
+  patches ride the boil of the piece under them, so they never come off.
+- `isPictureFile(value)` tells a file name (`.png`, `.jpg`, `.jpeg`, `.webp`, `.svg`) from a catalogue name.
+
+How it models:
+
+- **Silhouette**: traced on a grid of `CLAY_PICTURE.grid` (200) cells on the long side (`logoGrid` 280 for a logo).
+  Gaps narrower than `gap` (0.012 of the long side) are closed, so the parts make one piece; bits under `speck` (1 %)
+  of the biggest are left out.
+- **Volume**: a round edge of radius `edge` (0.07) or half the local thickness, whichever is smaller (thin parts become
+  round sausages), and a dome of `dome` (0.05) over the middle. Front and back are one closed piece.
+- **Colours**: `posterize()` of `styles/shared.js` in `colors` (8) flat colours (`sceneColors` 8 for a board, `logoColors`
+  5 for a logo). Patches narrower than `patch` (0.03) take the colour round them, and a product keeps its `pieces`
+  (24) biggest, `layer` (0.014) thick with their edges pressed in. Nothing is quite black: the clay would read as a hole.
+- **Background**: transparency is kept; a plain light or uniform background is flooded from the border by
+  `styles/image.js` (tolerance 44 RGB), and `clearedCanvas()` of `styles/shared.js` also empties the patches of it the
+  drawing encloses (the inside of an O).
+
+The thresholds are in `CLAY_PICTURE` (`grid`, `logoGrid`, `colors`, `sceneColors`, `logoColors`, `patch`, `pieces`,
+`gap`, `speck`, `edge`, `dome`, `layer`, `border`, `logoLayer`). A worked scene (a burger grown from a ball and a logo
+plaque dropped beside it) is the `Clay` composition of `examples/styles/pictures/`.
+
 ## 4. Motion recipes
 
 ```jsx
@@ -265,3 +317,7 @@ A busier scene (a dino, 6 houses, 5 trees, 4 neighbours, a car and a rolling pin
 The ad template `work/styles/clay/plantilla/src/plastilina` (a product grown from a ball, 13 letters, a neighbour, depth
 of field), 1080×1920, 300 frames, `--concurrency 2`: 27.9 s (**0.093 s per frame**). The glyphs are traced and extruded
 once per character and cached; their own cost was not measured separately.
+
+With a product photo and a logo (`clayPicture` + `clayLogo`: a burger and an emblem), the same template took
+23.9-24.8 s against 22.8 s with a catalogue product (8 Dec 2026): each picture is modelled once per tab, before the
+first frame.
