@@ -319,7 +319,7 @@ approves and publishes.
 
 ## Status
 
-Public release, version 1.1.0 (the animation engine, the Claude Code plugin and the changes in the
+Public release, version 1.2.0 (four visual styles, bundled fonts, an offline switch and the changes in the
 [changelog](CHANGELOG.md)). Used daily
 on Windows 11 with Python 3.14 and ffmpeg 8; CI runs on Windows (Python 3.14), macOS (3.13) and Ubuntu (Python 3.10
 with the oldest supported versions, and 3.13). The code has no platform-specific paths (fonts are bundled, system fonts are

@@ -15,7 +15,7 @@ compatibility: >-
   Node.js 18+, one npm install in animation/, and Google Chrome or Microsoft Edge installed.
 metadata:
   author: Invokard / Octonove
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Invokard Studio Local — from the user's material to the MP4

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 · 8 December 2026 — four visual styles, bundled fonts, an offline switch, Invokard Studio Local
 
 - **Visual styles** (`animation/styles/`): four finished looks for 3D scenes, imported as
   `invokard-studio/styles/<style>` — `paper` (cut card and pop-up books), `clay` (plasticine stop motion), `neon`
