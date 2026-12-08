@@ -148,7 +148,7 @@ against the pole … 1 open; drive it with a spring).
 | Export | Props / signature (default) | What it does |
 |---|---|---|
 | `PaperShopfront` | `width` (3) · `height` (2) · `depth` (1) · `wall` · `trim` (frames, cornice, roof) · `awningColors` ([stripe, stripe]) · `awning` (0 folded up … 1 open) · `interior` · `sill` (`SHOPFRONT_SILL` = 0.55) · `display` (nodes) · `seed` | A shop: front with a big window hole, side walls, flat roof and cornice, dark interior with a shelf, striped awning hinged over the window with a scalloped valance. Origin at the bottom middle of the front face; the body goes back to z = −depth. `display` nodes stand on the shelf, evenly spaced. The band under the window (0 … sill) is free for a plate. |
-| `PaperSign` | `text` · `font` ('Fraunces') · `weight` (800) · `width` (3) · `height` (1) · `color` · `ink` (null: automatic) · `border` (colour of a double frame line, or null) · `size` (height·0.6) · `minSize` · `maxLines` (2) · `lineHeight` (1.04) · `pad` ([x, y]) · `thickness` · `points` · `back` · `seed` | A card with words printed on it, origin at the middle of its bottom edge, facing +z. The frame is held until the font is loaded (`usePrintFont`). |
+| `PaperSign` | `text` · `font` ('Fraunces') · `weight` (800) · `width` (3) · `height` (1) · `color` · `ink` (null: automatic) · `border` (colour of a double frame line, or null) · `size` (height·0.6) · `minSize` · `maxLines` (2) · `lineHeight` (1.04) · `pad` ([x, y]) · `shift` ([0, 0]) · `thickness` · `points` · `back` · `seed` | A card with words printed on it, origin at the middle of its bottom edge, facing +z. The frame is held until the font is loaded (`usePrintFont`). `shift` moves the words off centre (world units): with `pad` it fits them beside or under something glued on the card, such as a logo. |
 | `PaperStandard` | `text` · `font` · `weight` (700) · `width` (3.6) · `height` (0.7) · `color` · `ink` · `size` · `panels` (6) · `unfurl` (0 pleated stack … 1 flat) · `tail` (fork depth) · `seed` | A ribbon banner with forked tails, hung by the middle of its top edge. It folds into its middle as an accordion; one print runs across every panel, so the words read whole only once it is open. Drive `unfurl` with a spring. |
 | `PaperStreetLamp` | `height` (2.2) · `color` · `glass` · `glow` | A post on a base with a glowing four-pane lantern and a pyramid roof. Origin at the foot. |
 | `PaperBird` | `color` · `wing` · `beak` · `flap` (rad above level; −0.15 resting) · `seed` | A small bird in profile (head toward +x), origin at its feet, two wing cards hinged along the back. Swing `flap` to fly; perch it on a wire. |
@@ -161,6 +161,55 @@ against the pole … 1 open; drive it with a spring).
 
 Worked use: `work/styles/paper/plantilla/src/papel/` (a 10 s shop ad where every text and colour comes from a data
 file).
+
+### Pictures: a logo or a product photo on card (`cutout.jsx`)
+
+A file the user puts in `public/` (PNG, JPG, WebP or SVG; any name, spaces and accents included) printed on card. The
+loading and the background removal are in `styles/image.js`, shared by the four styles (the paper style re-exports it).
+
+| Export | Props / signature (default) | What it does |
+|---|---|---|
+| `usePicture(name)` | → picture, or null while it loads | Inside `PaperScene` (any `<ThreeCanvas>`). Loads and prepares the file once per render and holds the frame (`delayRender`) until it is ready, then draws the canvas again with it. A missing or unreadable file stops the render with a message that says what to do. `null` or `''` gives null at once. |
+| `loadPicture(name)` | → {promise, value, error} | The same outside React (cached by name). |
+| `isPictureFile(value)` · `pictureUrl(name)` | → boolean · URL | Whether a value (a prop, a field of a data file) names a picture (by its extension); the URL of a file of `public/` (a leading `./`, `/` or `public/` is forgiven). |
+| `PaperCutout` | `src` or `picture` · `height` (0.6) · `width` (∞) · `border` (0.045) · `frame` ('polaroid' · 'card') · `card` (null: `CARD_WHITE`, or `CARD_DARK` for a pale picture) · `thickness` · `seed` · group props | The picture on card, fitted in width × height, standing on y = 0 and facing +z. A cut-out is a die-cut round its own shape with a white margin of `border` × its long side; a photo with a scene behind it is printed on a polaroid (`'polaroid'`, the photo cropped to between 4:5 and 5:4) or on a plain card with a thin margin (`'card'`). It has the grain, the matte ink, the cut edge and the shadow of every card, so it pops up, jumps and lands like the catalogue's goods. |
+| `cutoutCard(picture, {height, width, border, frame, card})` | → {points, print, width, height} | The card behind `PaperCutout`, to lay it out or to give it to a `PaperCard` of your own. |
+| `cutoutAspect(picture, {border, frame})` | → width / height | The aspect of that card before drawing it (to choose a layout). |
+| `pictureOutline(picture, {border, bridge: 0.05})` | → {points, bounds} | The die-cut outline in picture px (y down): the drawn shape grown by `border`, gaps narrower than `bridge` closed (letters and parts of a product make one piece), parts still apart joined by their hull. |
+| `distanceField(on, w, h)` · `contours(field, w, h)` | → Float32Array · loops | Exact Euclidean distance from every cell to the nearest set one; closed loops where a field crosses 0 (marching squares). |
+| `CARD_WHITE` · `CARD_DARK` | colours | The warm white card, and the dark brown one for a pale picture. |
+
+A picture is `{name, kind, background, canvas, width, height, aspect, luminance, light, id}`, with `kind`:
+
+- `'cutout'`: it came with transparency (at least 0.5 % of its pixels with alpha under 240), and is used as it is;
+- `'removed'`: it had a plain background, white or any even colour: the background is flooded in from the border and
+  taken out, the pixels of the drawing that touch it keep their share of coverage (soft edges), and the JPEG dust round
+  it is erased;
+- `'photo'`: a scene behind it: it keeps its rectangle, and the style frames it.
+
+`canvas` is trimmed to what is drawn (a photo is not). `light` is true when what is drawn is too pale to read on white
+(less than 8 % of it darker than mid grey and a mean luminance over 0.7): a white logo. White enclosed by the drawing
+(the inside of an O) is not flooded: it stays white, the colour of the card.
+
+Every threshold is in `PICTURE`:
+
+| Key | Value | What it decides |
+|---|---|---|
+| `size` | 1024 | px of the long side a picture is worked at. Bitmaps are never enlarged; an SVG is drawn at it from its viewBox |
+| `transparent` | 0.005 | share of see-through pixels (alpha < 240) from which a picture counts as a cut-out already |
+| `ring` | 0.015 | width of the border ring that decides the background, as a share of the short side (at least 2 px) |
+| `plain` | 0.9 | share of that ring that must be within `tolerance` of its median colour for the background to count as plain |
+| `tolerance` | 26 | RGB distance (0–255) to that colour, for the ring test |
+| `flood` | 44 | RGB distance up to which the flood from the border takes a pixel as background |
+| `speck` | 0.00012 | drawn islands smaller than this share of the picture are dust and are erased |
+| `outline` | 220 | px of the long side of the grid the die-cut outline is traced on |
+
+Worked use: the `Paper` composition of `examples/styles/pictures/` (a logo on a sign, a product die-cut and a photo on
+a polaroid). In the shop ad template the logo is a die-cut on a card glued to the name sign: on
+the left of the name up to 1.9 : 1, above it when wider, filling the sign when there is no name, and, when it is pale,
+on a card of the sign's colour a shade darker (on `CARD_DARK` if that shade is still too pale to carry white:
+`contrastInk(shade, CARD_WHITE, CARD_DARK)`). Files in the window's list stand among the catalogue's goods as die-cuts
+or polaroids.
 
 ### Materials, prints, outlines
 
@@ -231,6 +280,11 @@ file).
 - **Text sizes**: at the end of the shop template (camera about 14.8 from the shop, fov 30) a world unit is about
   242 px. A name sign 3.3 × 1.4 prints a two-line name with capitals of about 105 px. Keep every text at 0.17 units
   or more (about 40 px).
+- **A pale logo vanishes on white card.** A white logo printed on `CARD_WHITE` was a white blank on the sign. Check
+  `picture.light` and print it on a darker card (`CARD_DARK`, or the colour of what it is glued to, a shade darker).
+- **A picture arrives after the first frame.** Like a font, a file decodes after React has rendered. `usePicture` asks
+  for it while rendering, holds the frame and draws the canvas again once it is ready; check a new picture with a lone
+  `still`, not only inside a sequence.
 - **Determinism**: the same frame rendered twice, and with `INVOKARD_BUNDLE=safe`, came out identical pixel for pixel.
 
 ## 7. Cost

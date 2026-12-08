@@ -149,12 +149,15 @@ export const textPrint = ({text = '', font = 'Fraunces', weight = 800, width = 3
 
 // A card with words printed on it (a shop sign, a label, a price tag), origin at the middle of its bottom edge, facing
 // +z. Until the font is loaded it is a plain card. size / minSize: the largest and the smallest font size (world
-// units); a long text shrinks below minSize rather than spill. The back is plain `color` (or `back`).
+// units); a long text shrinks below minSize rather than spill. The back is plain `color` (or `back`). shift ([x, y],
+// world units) moves the words off centre: with `pad` it fits them beside or under something glued on the card.
 export const PaperSign = ({text = '', font = 'Fraunces', weight = 800, width = 3, height = 1, color = PALETTE.paper, ink = null, border = null,
-  size = null, minSize = null, maxLines = 2, lineHeight = 1.04, pad = [0.12, 0.1], thickness = 0.05, points = null, back = null, seed = 1, ...rest}) => {
+  size = null, minSize = null, maxLines = 2, lineHeight = 1.04, pad = [0.12, 0.1], shift = [0, 0], thickness = 0.05, points = null, back = null,
+  seed = 1, ...rest}) => {
   const ready = usePrintFont(font, weight, text);
   const s = size ?? height * 0.6;
-  const print = ready ? textPrint({text, font, weight, width, height, color, ink, border, size: s, minSize: minSize ?? s * 0.5, maxLines, lineHeight, pad}).texture : null;
+  const print = ready ? textPrint({text, font, weight, width, height, color, ink, border, size: s, minSize: minSize ?? s * 0.5, maxLines, lineHeight, pad,
+    shift}).texture : null;
   return <PaperCard points={points || rect(width, height)} thickness={thickness} color={color} print={print} back={back || color} seed={seed} {...rest} />;
 };
 

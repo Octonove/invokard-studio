@@ -27,6 +27,8 @@ export {PaperDragon, PaperBreath, FlyingShadow, flapAngle, DRAGON, DRAGON_FEET} 
 export {arc, aim, Flight, PaperArrow, Volley} from './flight.jsx';
 export {contrastInk, fitText, usePrintFont, textPrint, PaperSign, PaperStandard, PaperShopfront, SHOPFRONT_SILL, PaperStreetLamp, SHOP_ITEMS,
   PaperShopItem, PaperBird, ShopCard, ellipse, capsule, trapezoid, turned} from './shop.jsx';
+export {PICTURE, isPictureFile, pictureUrl, loadPicture, usePicture, pictureOutline, distanceField, contours} from '../image.js';
+export {PaperCutout, cutoutCard, cutoutAspect, CARD_WHITE, CARD_DARK} from './cutout.jsx';
 export {held} from '../shared.js';
 
 // The look: palette and defaults. Every value here is what PaperScene and the pieces use when a prop is left out.
