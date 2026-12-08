@@ -19,7 +19,7 @@ compatibility: >-
   ELEVENLABS_API_KEY, faster-whisper.
 metadata:
   author: Invokard / Octonove
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Invokard Studio — from the idea to the MP4

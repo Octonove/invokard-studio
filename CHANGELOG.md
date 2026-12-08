@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.0 · 8 December 2026 — your logo and product photos in the four visual styles
+
+- **Pictures of the business in every style.** A logo or a product photo copied into the project's `public/` (PNG
+  with or without transparency, JPG, WebP or SVG) goes into any of the four looks. `styles/image.js` loads it once per
+  render, takes a plain background out (white or any even colour), erases JPEG dust and tells a cut-out from a photo
+  with a scene behind it, which is kept whole. A missing or unreadable file stops the render with a message that
+  says what to do.
+  - **Paper:** `PaperCutout` prints it on card, die-cut round its shape, or a photo on a polaroid; `PaperSign` takes
+    `shift` to make room for a logo glued on it.
+  - **Clay:** `clayPicture()` models a product in plasticine, grown from a ball by `ClayPicture`; `clayLogo()` puts a
+    logo in relief on a clay plaque; a photo with a scene becomes a clay painting on a board.
+  - **Neon:** `neonPicture()` bends a logo or a product into glass tubes for `NeonIcon` (an SVG's strokes are read
+    from the file); a photo is backlit in `NeonPhoto`, framed by a tube.
+  - **Watercolour:** `PaintedImage` paints it on paper lifted out of the scene: a logo written left to right, a
+    product sketched in pencil and painted with its shadow, a photo as a vignette.
+- `useAsset()` (clay and neon) holds the frame while slow work made once per tab is done; a null or empty key gives
+  null at once. Picture fields left empty change nothing: the frame is the same, pixel for pixel.
+- Docs in `references/styles.md` («Your logo and product photos») and each `references/styles/<style>.md`; demo in
+  `examples/styles/pictures/`; tested in `test/styles.test.mjs`.
+
 ## 1.2.0 · 8 December 2026 — four visual styles, bundled fonts, an offline switch, Invokard Studio Local
 
 - **Visual styles** (`animation/styles/`): four finished looks for 3D scenes, imported as

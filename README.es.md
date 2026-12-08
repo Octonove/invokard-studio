@@ -327,7 +327,7 @@ ver [MEDIA_LICENSE.md](MEDIA_LICENSE.md).
 
 ## Estado
 
-Versión pública 1.2.0 (cuatro estilos visuales, fuentes incluidas, un interruptor sin red y los cambios del
+Versión pública 1.3.0 (tu logotipo y las fotos de tus productos en los cuatro estilos visuales, y los cambios del
 [registro de cambios](CHANGELOG.md)). Se usa a
 diario en Windows 11 con Python 3.14 y ffmpeg 8; el CI corre en Windows (Python 3.14), macOS (3.13) y Ubuntu (Python
 3.10 con las versiones mínimas, y 3.13). El código no tiene rutas de plataforma (las fuentes van empaquetadas y las del sistema son
