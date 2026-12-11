@@ -1,8 +1,8 @@
 # Invokard Studio
 
-[![Un puerto de papel se despliega, un vaso se convierte en cafetería y una ciudad crece con los cambios de Git.](examples/showcase.gif)](https://invokard.com/es#demos)
+[![Un dinosaurio de plastilina, un puerto de papel y una ciudad de neón bajo la lluvia.](examples/showcase.gif)](https://invokard.com/es#demos)
 
-**Vídeos completos y prompts** · [Puerto de papel](https://invokard.com/es/demos/paper) · [Cafetería en un vaso](https://invokard.com/es/demos/cafe) · [Git en 3D](https://invokard.com/es/demos/city) · [100 anuncios con una plantilla](https://invokard.com/es/demos/campaign)
+**Vídeos completos y prompts** · [Dinosaurio de plastilina](https://invokard.com/es/demos/dino) · [Puerto de papel](https://invokard.com/es/demos/paper) · [Ciudad de neón](https://invokard.com/es/demos/neon) · [Git en 3D](https://invokard.com/es/demos/city)
 
 [Renderiza el puerto desde el código](examples/styles/paper/) con la escena incluida y sin descargar imágenes externas.
 

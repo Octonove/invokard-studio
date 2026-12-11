@@ -1,8 +1,8 @@
 # Invokard Studio
 
-[![A paper harbour unfolds, a takeaway cup turns into a café and a city grows from Git commits.](examples/showcase.gif)](https://invokard.com/#demos)
+[![A clay dinosaur, a pop-up paper harbour and a neon skyline in the rain.](examples/showcase.gif)](https://invokard.com/#demos)
 
-**Watch the animations and try the prompts** · [Paper harbour](https://invokard.com/demos/paper) · [Café in a cup](https://invokard.com/demos/cafe) · [A Git history in 3D](https://invokard.com/demos/city) · [100 ads from one template](https://invokard.com/demos/campaign)
+**Watch the animations and try the prompts** · [Clay dinosaur](https://invokard.com/demos/dino) · [Paper harbour](https://invokard.com/demos/paper) · [Neon skyline](https://invokard.com/demos/neon) · [A Git history in 3D](https://invokard.com/demos/city)
 
 [Render the harbour from source](examples/styles/paper/) with the included scene and no external images.
 
