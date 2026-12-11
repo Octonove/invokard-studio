@@ -6,10 +6,6 @@ beat, end cards and a mixed soundtrack; and animations drawn frame by frame with
 charts that grow, a product in 3D, physics, particles. 9:16, 16:9 and 1:1. No accounts, no API keys, and nothing is
 sent anywhere while it works. MIT.
 
-| Montage + animation, from one script | Your first reel, with no outside media |
-|:---:|:---:|
-| ![A reel that uses both engines](examples/animated-reel/preview.gif) | ![Frames of the first-reel example](examples/first-reel/preview.jpg) |
-
 **Four visual styles** — one import gives a 3D scene a finished look, drawn entirely by code
 ([references/styles.md](skills/invokard-studio-local/references/styles.md), demos in [examples/styles/](examples/styles/)):
 
@@ -20,6 +16,12 @@ sent anywhere while it works. MIT.
 
 Each style also takes your own logo and product photos (PNG, JPG, WebP or SVG): printed on card, modelled in clay,
 bent in neon tubes or painted ([demo](examples/styles/pictures/)).
+
+[Watch the paper harbour at full size](https://invokard.com/demos/paper) · [Render it from the included source](examples/styles/paper/)
+
+| Montage + animation, from one script | Your first reel, with no outside media |
+|:---:|:---:|
+| ![A reel that uses both engines](examples/animated-reel/preview.gif) | ![Frames of the first-reel example](examples/first-reel/preview.jpg) |
 
 It is the local edition of [Invokard Studio](https://github.com/Octonove/invokard-studio): the same two engines and the
 same four styles, without the parts that use online media services.

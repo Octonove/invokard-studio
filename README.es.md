@@ -1,5 +1,11 @@
 # Invokard Studio
 
+[![Un puerto de papel se despliega, un vaso se convierte en cafetería y una ciudad crece con los cambios de Git.](examples/showcase.gif)](https://invokard.com/es#demos)
+
+**Vídeos completos y prompts** · [Puerto de papel](https://invokard.com/es/demos/paper) · [Cafetería en un vaso](https://invokard.com/es/demos/cafe) · [Git en 3D](https://invokard.com/es/demos/city) · [100 anuncios con una plantilla](https://invokard.com/es/demos/campaign)
+
+[Renderiza el puerto desde el código](examples/styles/paper/) con la escena incluida y sin descargar imágenes externas.
+
 Creado por **Antonio José Bergoños (Octonove)**. El código y la documentación se publican con licencia MIT; conserva el aviso de autoría al reutilizarlos. Los medios de los ejemplos tienen derechos separados: [MEDIA_LICENSE.md](MEDIA_LICENSE.md).
 
 Si te ahorra una sesión de montaje, [invítame a una Paulaner](https://www.paypal.com/donate/?business=stradoxx%40gmail.com&no_recurring=0&currency_code=EUR&item_name=Support%20Invokard%20Studio). El motor de reels funciona igual de bien sin cerveza.

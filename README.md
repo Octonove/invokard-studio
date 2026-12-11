@@ -1,5 +1,11 @@
 # Invokard Studio
 
+[![A paper harbour unfolds, a takeaway cup turns into a café and a city grows from Git commits.](examples/showcase.gif)](https://invokard.com/#demos)
+
+**Watch the animations and try the prompts** · [Paper harbour](https://invokard.com/demos/paper) · [Café in a cup](https://invokard.com/demos/cafe) · [A Git history in 3D](https://invokard.com/demos/city) · [100 ads from one template](https://invokard.com/demos/campaign)
+
+[Render the harbour from source](examples/styles/paper/) with the included scene and no external images.
+
 Created by **Antonio José Bergoños (Octonove)**. The code and documentation are MIT-licensed; keep the copyright notice when you reuse them. The example media have separate rights: [MEDIA_LICENSE.md](MEDIA_LICENSE.md).
 
 If this saves you an editing session, [buy me a Paulaner](https://www.paypal.com/donate/?business=stradoxx%40gmail.com&no_recurring=0&currency_code=EUR&item_name=Support%20Invokard%20Studio). The reel engine runs perfectly well without the beer.
