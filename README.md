@@ -1,8 +1,8 @@
 # Invokard Studio
 
-[![A clay dinosaur, a pop-up paper harbour and a neon skyline in the rain.](examples/showcase.gif)](https://invokard.com/#demos)
+[![A clay dinosaur, a pop-up paper harbour and a neon skyline in the rain.](examples/showcase.gif)](https://nomteck.com/#demos)
 
-**Watch the animations and try the prompts** · [Clay dinosaur](https://invokard.com/demos/dino) · [Paper harbour](https://invokard.com/demos/paper) · [Neon skyline](https://invokard.com/demos/neon) · [A Git history in 3D](https://invokard.com/demos/city)
+**Watch the animations and try the prompts** · [Clay dinosaur](https://nomteck.com/demos/dino) · [Paper harbour](https://nomteck.com/demos/paper) · [Neon skyline](https://nomteck.com/demos/neon) · [A Git history in 3D](https://nomteck.com/demos/city)
 
 [Render the harbour from source](examples/styles/paper/) with the included scene and no external images.
 
