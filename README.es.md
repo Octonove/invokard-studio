@@ -1,8 +1,8 @@
 # Invokard Studio
 
-[![Un dinosaurio de plastilina, un puerto de papel y una ciudad de neón bajo la lluvia.](examples/showcase.gif)](https://invokard.com/es#demos)
+[![Un dinosaurio de plastilina, un puerto de papel y una ciudad de neón bajo la lluvia.](examples/showcase.gif)](https://nomteck.com/es#demos)
 
-**Vídeos completos y prompts** · [Dinosaurio de plastilina](https://invokard.com/es/demos/dino) · [Puerto de papel](https://invokard.com/es/demos/paper) · [Ciudad de neón](https://invokard.com/es/demos/neon) · [Git en 3D](https://invokard.com/es/demos/city)
+**Vídeos completos y prompts** · [Dinosaurio de plastilina](https://nomteck.com/es/demos/dino) · [Puerto de papel](https://nomteck.com/es/demos/paper) · [Ciudad de neón](https://nomteck.com/es/demos/neon) · [Git en 3D](https://nomteck.com/es/demos/city)
 
 [Renderiza el puerto desde el código](examples/styles/paper/) con la escena incluida y sin descargar imágenes externas.
 
