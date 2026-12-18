@@ -58,11 +58,11 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
 ## Invokard Studio 2
 
-[![A vinyl night, a chocolate ad and a lighthouse at dusk. Watch the full videos on Simplifica con IA.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
+[![Red headphones, a perfume bottle surrounded by petals and a can of yuzu soda. Watch the Invokard Studio 2 reel.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
 
-[Compare two phone photos with the finished mug and bottle ads](https://simplificaconia.com/invokard-studio-2/#ejemplos), or watch two 16-second animations, [Surco and Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones).
+See a simulated phone photo become a moving shot of a yuzu soda can in the [28-second reel](https://simplificaconia.com/invokard-studio-2/). We built custom 3D models for the [headphone and perfume spots](https://simplificaconia.com/invokard-studio-2/#ejemplos). You can also watch two animations, [Surco and Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones).
 
-**Studio 2** is a separate paid edition for Windows 11 x64. It includes a local editor, 40 animation styles, music, sound effects and four editable campaigns. Product shoots from photos require a separate installation of Blender 5.3. The Spanish guide covers Codex, Claude Code and Antigravity.
+**Studio 2** is a separate paid edition for Windows 11 x64. It includes a local editor, 40 animation styles, music, sound effects and four editable campaigns. Product shoots from photos require a separate installation of Blender 5.3. The Spanish guide covers Codex, Claude Code and Antigravity. You can import your own WAV or MP3 voice-over. We recorded the demo narration with Magnific, an optional external service that may use credits.
 
 [Watch the demos and check the requirements for the €22 one-time purchase](https://simplificaconia.com/invokard-studio-2/) (in Spanish). The engine in this repository remains free under the MIT license.
 

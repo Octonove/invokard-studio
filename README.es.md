@@ -59,11 +59,11 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 ## Invokard Studio 2
 
-[![Surco, el anuncio de chocolate y el faro al anochecer. Ver los vídeos completos en Simplifica con IA.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
+[![Auriculares rojos, perfume entre pétalos y una lata de yuzu. Ver el anuncio de Invokard Studio 2.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
 
-[Compara las fotos de móvil con los anuncios de una taza y una botella](https://simplificaconia.com/invokard-studio-2/#ejemplos) o reproduce dos animaciones de 16 segundos, [Surco y Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones).
+En el [reel de 28 segundos](https://simplificaconia.com/invokard-studio-2/) verás cómo una foto simulada de móvil se convierte en un plano de una lata de yuzu. Para los [anuncios de auriculares y perfume](https://simplificaconia.com/invokard-studio-2/#ejemplos) creamos modelos 3D a medida. También puedes ver las animaciones [Surco y Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones).
 
-**Studio 2** es una edición comercial independiente para Windows 11 x64. Incluye un editor local, 40 estilos, música, efectos y cuatro campañas editables. El rodaje de producto desde una foto requiere Blender 5.3 aparte. La guía explica cómo trabajar con Codex, Claude Code y Antigravity.
+**Studio 2** es una edición comercial independiente para Windows 11 x64. Incluye un editor local, 40 estilos, música, efectos y cuatro campañas editables. El rodaje de producto desde una foto requiere Blender 5.3 aparte. La guía explica cómo trabajar con Codex, Claude Code y Antigravity. Puedes importar tu propia locución en WAV o MP3. Las voces de la demo se generaron con Magnific, un servicio externo opcional que puede consumir créditos.
 
 [Ver las demos, los requisitos y el pago único de 22 €](https://simplificaconia.com/invokard-studio-2/). El motor de este repositorio sigue siendo gratuito y mantiene su licencia MIT.
 
