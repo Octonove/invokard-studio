@@ -56,13 +56,13 @@ before writing their own: that file *is* the edit.
 Each style also takes your own logo and product photos (PNG, JPG, WebP or SVG): printed on card, modelled in clay,
 bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
-## Invokard Studio 2
+## Invokard Studio Pro
 
-[![A perfume-style bottle among petals, a camera in red light and a mango ice pop box. Watch the 28-second Studio 2 reel.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
+[![A perfume-style bottle among petals, a camera in red light and a mango ice pop box. Watch the 28-second Invokard Studio Pro reel.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
 
-**Start free** with the MIT-licensed engine in this repository. For a visual editor on Windows 11 x64, **Studio 2** is a separate **€22 one-time purchase**. It includes 40 animation styles, four editable campaigns and three reusable product ad templates.
+**Invokard Studio** is the free, MIT-licensed engine in this repository. **Invokard Studio Pro** is a visual editor for Windows 11 x64, sold separately for a **one-time payment of €22**. It includes 40 animation styles, four editable campaigns and three reusable product ad templates.
 
-- [Compare the source photos with three finished ads](https://simplificaconia.com/invokard-studio-2/#ejemplos). Each simulated phone photo becomes a four-shot sequence. Swap the photo and titles in the editor. Install Blender 5.3 separately for 3D. Studio runs it in the background. The custom headphone and perfume models shown in the reel are separate productions.
+- [Compare the source photos with three finished ads](https://simplificaconia.com/invokard-studio-2/#ejemplos). Each simulated phone photo becomes a four-shot sequence. Swap the photo and titles in the editor. For 3D, choose the full installation of Pro. The installer sets up Blender automatically. The custom headphone and perfume models shown in the reel are separate productions.
 - [Hear the same scene with two different scores](https://simplificaconia.com/invokard-studio-2/#sonido). Five instrumental tracks and three effects tracks work without a GPU. To generate new music and effects locally, the optional setup assistant prepares ACE-Step and MOSS on compatible NVIDIA PCs. Download the models separately.
 - [Watch the animated campaigns](https://simplificaconia.com/invokard-studio-2/#animaciones). Bring your own WAV or MP3 narration. The reel uses Magnific voices, an optional external service that may charge credits.
 

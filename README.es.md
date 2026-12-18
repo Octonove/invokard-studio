@@ -57,13 +57,13 @@ el agente lo lea antes de escribir el suyo: ese fichero *es* el montaje.
 Cada estilo acepta también tu logotipo y las fotos de tus productos (PNG, JPG, WebP o SVG): impresos en cartulina,
 modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/styles/pictures/)).
 
-## Invokard Studio 2
+## Invokard Studio Pro
 
-[![Un frasco entre pétalos, una cámara bajo luz roja y una caja de helados de mango. Ver el reel de 28 segundos de Studio 2.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
+[![Un frasco entre pétalos, una cámara bajo luz roja y una caja de helados de mango. Ver el reel de 28 segundos de Invokard Studio Pro.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
 
-**Empieza gratis** con el motor de este repositorio y su licencia MIT. Si prefieres un editor visual para Windows 11 x64, **Studio 2** es una edición independiente de **22 € en un pago único**. Incluye 40 estilos, cuatro campañas editables y tres plantillas de anuncio de producto.
+**Invokard Studio** es el motor gratuito de este repositorio, con licencia MIT. **Invokard Studio Pro** es un editor visual para Windows 11 x64. Se vende por separado y cuesta **22 € en un pago único**. Incluye 40 estilos, cuatro campañas editables y tres plantillas de anuncio de producto.
 
-- [Compara las fotos con los tres anuncios terminados](https://simplificaconia.com/invokard-studio-2/#ejemplos). Cada foto simulada de móvil se convierte en cuatro planos. Cambia la imagen y los rótulos en el editor. Para el 3D instala Blender 5.3 aparte. Studio lo ejecuta en segundo plano. Los auriculares y el perfume del reel se modelaron a medida.
+- [Compara las fotos con los tres anuncios terminados](https://simplificaconia.com/invokard-studio-2/#ejemplos). Cada foto simulada de móvil se convierte en cuatro planos. Cambia la imagen y los rótulos en el editor. Para trabajar en 3D, elige la instalación completa de Pro. El instalador prepara Blender automáticamente. Los auriculares y el perfume del reel se modelaron a medida.
 - [Escucha dos bandas sonoras para la misma escena](https://simplificaconia.com/invokard-studio-2/#sonido). Las cinco pistas instrumentales y las tres de efectos funcionan sin GPU. Para generar otras en local, el asistente opcional prepara ACE-Step y MOSS en equipos con NVIDIA compatible. Los modelos se descargan aparte.
 - [Mira las animaciones Surco y Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones). Puedes importar tu locución en WAV o MP3. Las voces del reel se generaron con Magnific, un servicio externo opcional que puede consumir créditos.
 
