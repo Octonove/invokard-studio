@@ -57,6 +57,16 @@ el agente lo lea antes de escribir el suyo: ese fichero *es* el montaje.
 Cada estilo acepta también tu logotipo y las fotos de tus productos (PNG, JPG, WebP o SVG): impresos en cartulina,
 modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/styles/pictures/)).
 
+## Invokard Studio 2
+
+[![Surco, el anuncio de chocolate y el faro al anochecer. Ver los vídeos completos en Simplifica con IA.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
+
+[Compara las fotos de móvil con los anuncios de una taza y una botella](https://simplificaconia.com/invokard-studio-2/#ejemplos) o reproduce dos animaciones de 16 segundos, [Surco y Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones).
+
+**Studio 2** es una edición comercial independiente para Windows 11 x64. Incluye un editor local, 40 estilos, música, efectos y cuatro campañas editables. El rodaje de producto desde una foto requiere Blender 5.3 aparte. La guía explica cómo trabajar con Codex, Claude Code y Antigravity.
+
+[Ver las demos, los requisitos y el pago único de 22 €](https://simplificaconia.com/invokard-studio-2/). El motor de este repositorio sigue siendo gratuito y mantiene su licencia MIT.
+
 ## Cómo funciona
 
 ```
