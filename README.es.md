@@ -59,13 +59,15 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 ## Invokard Studio 2
 
-[![Auriculares rojos, perfume entre pétalos y una lata de yuzu. Ver el anuncio de Invokard Studio 2.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
+[![Un frasco entre pétalos, una cámara bajo luz roja y una caja de helados de mango. Ver el reel de 28 segundos de Studio 2.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
 
-En el [reel de 28 segundos](https://simplificaconia.com/invokard-studio-2/) verás cómo una foto simulada de móvil se convierte en un plano de una lata de yuzu. Para los [anuncios de auriculares y perfume](https://simplificaconia.com/invokard-studio-2/#ejemplos) creamos modelos 3D a medida. También puedes ver las animaciones [Surco y Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones).
+**Empieza gratis** con el motor de este repositorio y su licencia MIT. Si prefieres un editor visual para Windows 11 x64, **Studio 2** es una edición independiente de **22 € en un pago único**. Incluye 40 estilos, cuatro campañas editables y tres plantillas de anuncio de producto.
 
-**Studio 2** es una edición comercial independiente para Windows 11 x64. Incluye un editor local, 40 estilos, música, efectos y cuatro campañas editables. El rodaje de producto desde una foto requiere Blender 5.3 aparte. La guía explica cómo trabajar con Codex, Claude Code y Antigravity. Puedes importar tu propia locución en WAV o MP3. Las voces de la demo se generaron con Magnific, un servicio externo opcional que puede consumir créditos.
+- [Compara las fotos con los tres anuncios terminados](https://simplificaconia.com/invokard-studio-2/#ejemplos). Cada foto simulada de móvil se convierte en cuatro planos. Cambia la imagen y los rótulos en el editor. Para el 3D instala Blender 5.3 aparte. Studio lo ejecuta en segundo plano. Los auriculares y el perfume del reel se modelaron a medida.
+- [Escucha dos bandas sonoras para la misma escena](https://simplificaconia.com/invokard-studio-2/#sonido). Las cinco pistas instrumentales y las tres de efectos funcionan sin GPU. Para generar otras en local, el asistente opcional prepara ACE-Step y MOSS en equipos con NVIDIA compatible. Los modelos se descargan aparte.
+- [Mira las animaciones Surco y Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones). Puedes importar tu locución en WAV o MP3. Las voces del reel se generaron con Magnific, un servicio externo opcional que puede consumir créditos.
 
-[Ver las demos, los requisitos y el pago único de 22 €](https://simplificaconia.com/invokard-studio-2/). El motor de este repositorio sigue siendo gratuito y mantiene su licencia MIT.
+[Compara las dos ediciones y consulta los requisitos](https://simplificaconia.com/invokard-studio-2/#ediciones). La guía explica cómo trabajar con Codex, Claude Code y Antigravity. Con las dos ediciones puedes crear vídeos para clientes.
 
 ## Cómo funciona
 

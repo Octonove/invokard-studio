@@ -58,13 +58,15 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
 ## Invokard Studio 2
 
-[![Red headphones, a perfume bottle surrounded by petals and a can of yuzu soda. Watch the Invokard Studio 2 reel.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
+[![A perfume-style bottle among petals, a camera in red light and a mango ice pop box. Watch the 28-second Studio 2 reel.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
 
-See a simulated phone photo become a moving shot of a yuzu soda can in the [28-second reel](https://simplificaconia.com/invokard-studio-2/). We built custom 3D models for the [headphone and perfume spots](https://simplificaconia.com/invokard-studio-2/#ejemplos). You can also watch two animations, [Surco and Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones).
+**Start free** with the MIT-licensed engine in this repository. For a visual editor on Windows 11 x64, **Studio 2** is a separate **€22 one-time purchase**. It includes 40 animation styles, four editable campaigns and three reusable product ad templates.
 
-**Studio 2** is a separate paid edition for Windows 11 x64. It includes a local editor, 40 animation styles, music, sound effects and four editable campaigns. Product shoots from photos require a separate installation of Blender 5.3. The Spanish guide covers Codex, Claude Code and Antigravity. You can import your own WAV or MP3 voice-over. We recorded the demo narration with Magnific, an optional external service that may use credits.
+- [Compare the source photos with three finished ads](https://simplificaconia.com/invokard-studio-2/#ejemplos). Each simulated phone photo becomes a four-shot sequence. Swap the photo and titles in the editor. Install Blender 5.3 separately for 3D. Studio runs it in the background. The custom headphone and perfume models shown in the reel are separate productions.
+- [Hear the same scene with two different scores](https://simplificaconia.com/invokard-studio-2/#sonido). Five instrumental tracks and three effects tracks work without a GPU. To generate new music and effects locally, the optional setup assistant prepares ACE-Step and MOSS on compatible NVIDIA PCs. Download the models separately.
+- [Watch the animated campaigns](https://simplificaconia.com/invokard-studio-2/#animaciones). Bring your own WAV or MP3 narration. The reel uses Magnific voices, an optional external service that may charge credits.
 
-[Watch the demos and check the requirements for the €22 one-time purchase](https://simplificaconia.com/invokard-studio-2/) (in Spanish). The engine in this repository remains free under the MIT license.
+[Compare editions and check the requirements](https://simplificaconia.com/invokard-studio-2/#ediciones) (Spanish). The Spanish guide covers Codex, Claude Code and Antigravity. You can make videos for clients with either edition.
 
 ## How it works
 
