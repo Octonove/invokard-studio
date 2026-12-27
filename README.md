@@ -60,7 +60,7 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
 [![A perfume-style bottle among petals, a camera in red light and a mango ice pop box. Watch the 28-second Invokard Studio Pro reel.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
 
-**Invokard Studio** is the free, MIT-licensed engine in this repository. **Invokard Studio Pro** is a visual editor for Windows 11 x64, sold separately for a **one-time payment of €22**. It includes 40 animation styles, four editable campaigns and three reusable product ad templates.
+**Invokard Studio** is the free, MIT-licensed engine in this repository. **Invokard Studio Pro** is a visual editor for Windows 11 x64, sold separately for a **one-time payment of €22**. It includes 43 animation styles, four editable campaigns and three reusable product ad templates.
 
 - [Compare the source photos with three finished ads](https://simplificaconia.com/invokard-studio-2/#ejemplos). Each simulated phone photo becomes a four-shot sequence. Swap the photo and titles in the editor. For 3D, choose the full installation of Pro. The installer sets up Blender automatically. The custom headphone and perfume models shown in the reel are separate productions.
 - [Hear the same scene with two different scores](https://simplificaconia.com/invokard-studio-2/#sonido). Five instrumental tracks and three effects tracks work without a GPU. To generate new music and effects locally, the optional setup assistant prepares ACE-Step and MOSS on compatible NVIDIA PCs. Download the models separately.
@@ -101,10 +101,11 @@ session without installing: clone the repository and run `claude --plugin-dir ./
 needs Python and ffmpeg on the machine (below); the first time it draws an animation it runs `npm install` in the
 skill's `animation/` folder (Node.js 18+).
 
-### Everything local: Invokard Studio Local
+### Offline mode: Invokard Studio Local
 
-[Invokard Studio Local](https://github.com/Octonove/invokard-studio-local) is the same two engines with no online
-services: no providers, no downloads while it works, fifteen bundled fonts. It is built from this repository
+[Invokard Studio Local](https://github.com/Octonove/invokard-studio-local) is the offline mode of Invokard Studio. The
+same two engines and four styles work with your own files and fifteen bundled fonts, and nothing leaves your computer.
+It is built from this repository
 (`python local-plugin/build.py <folder>`) and installs the same way:
 `claude plugin marketplace add Octonove/invokard-studio-local`, then
 `claude plugin install invokard-studio-local@invokard-studio-local`.
