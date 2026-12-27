@@ -61,7 +61,7 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 [![Un frasco entre pétalos, una cámara bajo luz roja y una caja de helados de mango. Ver el reel de 28 segundos de Invokard Studio Pro.](examples/studio-2.jpg)](https://simplificaconia.com/invokard-studio-2/)
 
-**Invokard Studio** es el motor gratuito de este repositorio, con licencia MIT. **Invokard Studio Pro** es un editor visual para Windows 11 x64. Se vende por separado y cuesta **22 € en un pago único**. Incluye 40 estilos, cuatro campañas editables y tres plantillas de anuncio de producto.
+**Invokard Studio** es el motor gratuito de este repositorio, con licencia MIT. **Invokard Studio Pro** es un editor visual para Windows 11 x64. Se vende por separado y cuesta **22 € en un pago único**. Incluye 43 estilos, cuatro campañas editables y tres plantillas de anuncio de producto.
 
 - [Compara las fotos con los tres anuncios terminados](https://simplificaconia.com/invokard-studio-2/#ejemplos). Cada foto simulada de móvil se convierte en cuatro planos. Cambia la imagen y los rótulos en el editor. Para trabajar en 3D, elige la instalación completa de Pro. El instalador prepara Blender automáticamente. Los auriculares y el perfume del reel se modelaron a medida.
 - [Escucha dos bandas sonoras para la misma escena](https://simplificaconia.com/invokard-studio-2/#sonido). Las cinco pistas instrumentales y las tres de efectos funcionan sin GPU. Para generar otras en local, el asistente opcional prepara ACE-Step y MOSS en equipos con NVIDIA compatible. Los modelos se descargan aparte.
@@ -103,11 +103,11 @@ sesión sin instalar nada: clona el repositorio y ejecuta `claude --plugin-dir .
 necesitando Python y ffmpeg en el equipo (abajo); la primera vez que dibuja una animación ejecuta `npm install` en la
 carpeta `animation/` de la skill (Node.js 18+).
 
-### Todo en local: Invokard Studio Local
+### Modo sin conexión: Invokard Studio Local
 
-[Invokard Studio Local](https://github.com/Octonove/invokard-studio-local) son los mismos dos motores sin servicios
-en línea: sin proveedores, sin descargas mientras trabaja y con quince tipografías incluidas. Se genera desde este
-repositorio (`python local-plugin/build.py <carpeta>`) y se instala igual:
+[Invokard Studio Local](https://github.com/Octonove/invokard-studio-local) es el modo sin conexión de Invokard Studio.
+Los mismos dos motores y los cuatro estilos trabajan con tus archivos y quince tipografías incluidas, y nada sale de tu
+ordenador. Se genera desde este repositorio (`python local-plugin/build.py <carpeta>`) y se instala igual:
 `claude plugin marketplace add Octonove/invokard-studio-local` y después
 `claude plugin install invokard-studio-local@invokard-studio-local`.
 

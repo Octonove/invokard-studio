@@ -1,5 +1,8 @@
 # Invokard Studio Local
 
+The offline mode of [Invokard Studio](https://github.com/Octonove/invokard-studio): the same two engines and the same
+four styles, working only with your own files.
+
 **Videos made with code by Claude Code, entirely on your computer.** Reels and shorts from your own photos, clips,
 voice recordings and music, with word-by-word captions, animated headlines, charts, before/after wipes, cuts on the
 beat, end cards and a mixed soundtrack; and animations drawn frame by frame with React: kinetic type, animated ads,
@@ -17,14 +20,11 @@ sent anywhere while it works. MIT.
 Each style also takes your own logo and product photos (PNG, JPG, WebP or SVG): printed on card, modelled in clay,
 bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
-[Watch the paper harbour at full size](https://invokard.com/demos/paper) · [Render it from the included source](examples/styles/paper/)
+[Watch the paper harbour at full size](https://nomteck.com/demos/paper) · [Render it from the included source](examples/styles/paper/)
 
 | Montage + animation, from one script | Your first reel, with no outside media |
 |:---:|:---:|
 | ![A reel that uses both engines](examples/animated-reel/preview.gif) | ![Frames of the first-reel example](examples/first-reel/preview.jpg) |
-
-It is the local edition of [Invokard Studio](https://github.com/Octonove/invokard-studio): the same two engines and the
-same four styles, without the parts that use online media services.
 
 ## What you can ask for
 
@@ -74,11 +74,11 @@ music on the first run. Each style demo in `examples/styles/<style>/` has its re
 - **The repository's tests** (`.github/workflows/test.yml`) run only on GitHub's servers: they install the same
   requirements and render both examples on every change. They are not part of what the plugin runs on your computer.
 
-## What it does not do
+## Your material
 
-It does not generate images, video clips, voices or music with AI: it works with your own material and with what it
-draws with code. For a voice-over, you record one file per sentence (a phone voice memo is fine) and the captions and
-cuts follow your voice.
+Bring your photos, clips, music and voice, and it draws the rest with code. For a voice-over, record one file per
+sentence (a phone voice memo is fine): the captions and the cuts follow your voice. For images, clips and voices made
+with AI, use [Invokard Studio](https://github.com/Octonove/invokard-studio).
 
 ## Support and security
 
