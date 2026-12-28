@@ -63,13 +63,17 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 **Invokard Studio** es el motor gratuito de este repositorio, con licencia MIT. **Invokard Studio Pro** es un editor visual para Windows 11 x64. Se vende por separado y cuesta **22 € en un pago único**. Incluye 43 estilos, cuatro campañas editables y tres plantillas de anuncio de producto.
 
-### La entrevista · 22 segundos
+### Dos cortos con diálogo en Studio Pro
 
-[Ver el corto y los requisitos de Cartoon](https://simplificaconia.com/invokard-studio-2/#cartoon) · [Comprar Studio Pro](https://simplificaconia.com/invokard-studio-2/#comprar)
+<a href="https://nomteck.com/es/tools/invokard-studio#correo"><img src="https://nomteck.com/media/studio-correo-sync40.jpg" alt="Ver Correo de sol con Lumen y Brisa" width="155"></a> <a href="https://nomteck.com/es/tools/invokard-studio#studio-pro"><img src="https://nomteck.com/media/studio-entrevista-sync40.jpg" alt="Ver La entrevista con el dragón y la pastelera" width="155"></a>
 
-El dragón busca trabajo. La pastelera quiere saber por qué se quemó su anterior cocina. Para animar los siete planos usé tres dibujos. En el módulo opcional **Cartoon** puedes dirigir un gesto desde una imagen y ajustar el movimiento de la boca a las pausas de una voz en WAV. La música, los subtítulos y el montaje se añaden después.
+[**Correo de sol · 10 s**](https://nomteck.com/es/tools/invokard-studio#correo) · Fíjate en «me mandas» y «por avión». Usé dos estilos de dibujo y una voz por plano. El módulo opcional **Cartoon** calcula los movimientos de los labios en español a partir de un WAV. Señala la boca una vez por plano. Puedes escribir la frase para aclarar un nombre y cambiar la grabación sin repetir el rodaje. Funciona mejor con la boca visible y pocos giros. Para otros idiomas puedes ajustar el ritmo.
 
-El instalador de Pro descarga [Wan 2.2 TI2V 5B de Wan-AI](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers) por separado (Apache 2.0, 34,2 GB). Para animar en local necesitas una NVIDIA compatible con BF16 y CUDA 12.8. Reserva 55 GB adicionales. Probado con una RTX 3090 de 24 GB.
+[**La entrevista · 22 s**](https://nomteck.com/es/tools/invokard-studio#studio-pro) · Un dragón busca trabajo en una pastelería. Para los siete planos usé tres dibujos, retoqué el movimiento de los labios a mano y añadí montaje, música y subtítulos.
+
+[Ver requisitos y comprar Studio Pro](https://simplificaconia.com/invokard-studio-2/#comprar)
+
+El instalador de Pro descarga [Wan 2.2 TI2V 5B de Wan-AI](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers) por separado (Apache 2.0, 34,2 GB). El reconocedor de español añade 1,26 GB. Para animar en local necesitas una NVIDIA compatible con BF16 y CUDA 12.8. Reserva 57 GB adicionales. Probado con una RTX 3090 de 24 GB.
 
 - [Compara las fotos con los tres anuncios terminados](https://simplificaconia.com/invokard-studio-2/#ejemplos). Cada foto simulada de móvil se convierte en cuatro planos. Cambia la imagen y los rótulos en el editor. Para trabajar en 3D, elige la instalación completa de Pro. El instalador prepara Blender automáticamente. Los auriculares y el perfume del reel se modelaron a medida.
 - [Escucha dos bandas sonoras para la misma escena](https://simplificaconia.com/invokard-studio-2/#sonido). Las cinco pistas instrumentales y las tres de efectos funcionan sin GPU. Para generar otras en local, el asistente opcional prepara ACE-Step y MOSS en equipos con NVIDIA compatible. Los modelos se descargan aparte.
