@@ -63,6 +63,14 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 **Invokard Studio** es el motor gratuito de este repositorio, con licencia MIT. **Invokard Studio Pro** es un editor visual para Windows 11 x64. Se vende por separado y cuesta **22 € en un pago único**. Incluye 43 estilos, cuatro campañas editables y tres plantillas de anuncio de producto.
 
+### La entrevista · 22 segundos
+
+[Ver el corto y los requisitos de Cartoon](https://simplificaconia.com/invokard-studio-2/#cartoon) · [Comprar Studio Pro](https://simplificaconia.com/invokard-studio-2/#comprar)
+
+El dragón busca trabajo. La pastelera quiere saber por qué se quemó su anterior cocina. Para animar los siete planos usé tres dibujos. En el módulo opcional **Cartoon** puedes dirigir un gesto desde una imagen y ajustar el movimiento de la boca a las pausas de una voz en WAV. La música, los subtítulos y el montaje se añaden después.
+
+El instalador de Pro descarga [Wan 2.2 TI2V 5B de Wan-AI](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers) por separado (Apache 2.0, 34,2 GB). Para animar en local necesitas una NVIDIA compatible con BF16 y CUDA 12.8. Reserva 55 GB adicionales. Probado con una RTX 3090 de 24 GB.
+
 - [Compara las fotos con los tres anuncios terminados](https://simplificaconia.com/invokard-studio-2/#ejemplos). Cada foto simulada de móvil se convierte en cuatro planos. Cambia la imagen y los rótulos en el editor. Para trabajar en 3D, elige la instalación completa de Pro. El instalador prepara Blender automáticamente. Los auriculares y el perfume del reel se modelaron a medida.
 - [Escucha dos bandas sonoras para la misma escena](https://simplificaconia.com/invokard-studio-2/#sonido). Las cinco pistas instrumentales y las tres de efectos funcionan sin GPU. Para generar otras en local, el asistente opcional prepara ACE-Step y MOSS en equipos con NVIDIA compatible. Los modelos se descargan aparte.
 - [Mira las animaciones Surco y Faro Sur](https://simplificaconia.com/invokard-studio-2/#animaciones). Puedes importar tu locución en WAV o MP3. Las voces del reel se generaron con Magnific, un servicio externo opcional que puede consumir créditos.
