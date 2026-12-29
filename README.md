@@ -62,17 +62,19 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
 **Invokard Studio** is the free, MIT-licensed engine in this repository. **Invokard Studio Pro** is a visual editor for Windows 11 x64, sold separately for a **one-time payment of €22**. It includes 43 animation styles, four editable campaigns and three reusable product ad templates.
 
-### Two animated conversations in Studio Pro
+### Three animated conversations in Studio Pro
 
-<a href="https://nomteck.com/tools/invokard-studio#correo"><img src="https://nomteck.com/media/studio-correo-sync40.jpg" alt="Watch Sunshine by mail with English subtitles" width="155"></a> <a href="https://nomteck.com/tools/invokard-studio#studio-pro"><img src="https://nomteck.com/media/studio-entrevista-sync40.jpg" alt="Watch The Interview with English subtitles" width="155"></a>
+<a href="https://nomteck.com/tools/invokard-studio#firefly"><img src="https://nomteck.com/media/studio-glow-sync41.jpg" alt="Watch Am I Glowing?" width="155"></a> <a href="https://nomteck.com/tools/invokard-studio#all-winter"><img src="https://nomteck.com/media/studio-winter-sync41.jpg" alt="Watch All Winter" width="155"></a> <a href="https://nomteck.com/tools/invokard-studio#studio-pro"><img src="https://nomteck.com/media/studio-entrevista-sync40.jpg" alt="Watch The Interview with English subtitles" width="155"></a>
 
-[**Sunshine by mail · 10 s**](https://nomteck.com/tools/invokard-studio#correo) · A furry creature in a raincoat and a pilot drawn in ink share a little sunshine. I marked the mouth once per shot and used one Spanish voice recording per character. The optional **Cartoon** module animates the lips locally from a WAV. Add the transcript to help with names, or swap the recording without rendering the shot again. Keep the mouth visible and avoid sharp turns. Other languages support timing only.
+[**Am I Glowing?**](https://nomteck.com/tools/invokard-studio#firefly) · A firefly goes missing. Watch the little one on the right as he answers. I added the glow and sound effects in the edit.
 
-[**The Interview · 22 s**](https://nomteck.com/tools/invokard-studio#studio-pro) · A dragon applies for a job at a bakery. I used three illustrations across seven shots, refined the mouth movements by hand and added captions, music and editing. Both films have Spanish audio and English subtitles.
+[**All Winter**](https://nomteck.com/tools/invokard-studio#all-winter) · Two friends meet again on a snowy train. I used the optional **Cartoon** module to find both mouths in the shot and follow the faces. Choose English or Spanish, add one WAV per turn and pick who speaks first. Both shorts have English dialogue and captions. Keep the mouths visible through head turns.
+
+[**The Interview · 22 s**](https://nomteck.com/tools/invokard-studio#studio-pro) · A dragon applies for a job at a bakery. I used three illustrations across seven shots, refined the mouth movements by hand and added captions, music and editing. This short has Spanish audio and English subtitles.
 
 [Check requirements and get Studio Pro](https://simplificaconia.com/invokard-studio-2/#comprar)
 
-The Pro installer downloads [Wan 2.2 TI2V 5B by Wan-AI](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers) separately (Apache 2.0, 34.2 GB). The Spanish speech model adds 1.26 GB. Local animation requires an NVIDIA GPU with BF16 and CUDA 12.8 support. Allow 57 GB of extra disk space. Tested on a 24 GB RTX 3090.
+The Pro installer downloads [Wan 2.2 TI2V 5B by Wan-AI](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers) separately (Apache 2.0, 34.2 GB). The speech models and mouth detector add about 1.73 GB. Local animation requires an NVIDIA GPU with BF16 and CUDA 12.8 support. Allow 58 GB of extra disk space. Tested on a 24 GB RTX 3090.
 
 - [Compare the source photos with three finished ads](https://simplificaconia.com/invokard-studio-2/#ejemplos). Each simulated phone photo becomes a four-shot sequence. Swap the photo and titles in the editor. For 3D, choose the full installation of Pro. The installer sets up Blender automatically. The custom headphone and perfume models shown in the reel are separate productions.
 - [Hear the same scene with two different scores](https://simplificaconia.com/invokard-studio-2/#sonido). Five instrumental tracks and three effects tracks work without a GPU. To generate new music and effects locally, the optional setup assistant prepares ACE-Step and MOSS on compatible NVIDIA PCs. Download the models separately.
