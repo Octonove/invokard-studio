@@ -63,15 +63,15 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 **Invokard Studio** es el motor gratuito de este repositorio, con licencia MIT. **Invokard Studio Pro** es un editor visual para Windows 11 x64. Se vende por separado y cuesta **22 € en un pago único**. Incluye 43 estilos, cuatro campañas editables y tres plantillas de anuncio de producto.
 
-### Tres cortos con diálogo en Studio Pro
+### Del dibujo a la animación 3D
 
-<a href="https://nomteck.com/es/tools/invokard-studio#firefly"><img src="https://nomteck.com/media/studio-glow-sync41.jpg" alt="Ver Am I Glowing?" width="155"></a> <a href="https://nomteck.com/es/tools/invokard-studio#all-winter"><img src="https://nomteck.com/media/studio-winter-sync41.jpg" alt="Ver All Winter" width="155"></a> <a href="https://nomteck.com/es/tools/invokard-studio#studio-pro"><img src="https://nomteck.com/media/studio-entrevista-sync40.jpg" alt="Ver La entrevista con el dragón y la pastelera" width="155"></a>
-
-[**Am I Glowing?**](https://nomteck.com/es/tools/invokard-studio#firefly) · Una luciérnaga desaparece. Fíjate en el pequeño de la derecha cuando responde. Añadí la luz y los efectos de sonido en el montaje.
-
-[**All Winter**](https://nomteck.com/es/tools/invokard-studio#all-winter) · Dos amigos se reencuentran en el tren. Usé el módulo opcional **Cartoon** para localizar las dos bocas y seguir las caras. Elige español o inglés, sube un WAV por turno y decide quién empieza. Ambos cortos tienen diálogo y subtítulos en inglés. Mantén visibles las bocas durante los giros.
+<a href="https://nomteck.com/es/tools/invokard-studio#studio-pro"><img src="https://nomteck.com/media/studio-entrevista-sync40.jpg" alt="Ver La entrevista con el dragón y la pastelera" width="185"></a> <a href="https://nomteck.com/es/tools/invokard-studio#vox-07"><img src="https://nomteck.com/media/studio-vox07.jpg" alt="Ver VOX-07 con Pip y Moss" width="185"></a>
 
 [**La entrevista · 22 s**](https://nomteck.com/es/tools/invokard-studio#studio-pro) · Un dragón busca trabajo en una pastelería. Para los siete planos usé tres dibujos, retoqué el movimiento de los labios a mano y añadí montaje, música y subtítulos.
+
+[**VOX-07 · 17 s**](https://nomteck.com/es/tools/invokard-studio#vox-07) · Pip pulsa el único botón que no debía tocar. Modelé los dos robots en Blender y animé sus bocas con once grabaciones. El corto está en inglés. La escena personalizada y el sistema de diálogo largo pertenecen a una versión en desarrollo.
+
+En la versión actual, **Cartoon** detecta y sigue dos bocas en el mismo plano. Puedes grabar una pregunta y una respuesta en español o inglés y probar otra entonación sin repetir el rodaje.
 
 [Ver requisitos y comprar Studio Pro](https://simplificaconia.com/invokard-studio-2/#comprar)
 
