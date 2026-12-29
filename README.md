@@ -62,15 +62,15 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
 **Invokard Studio** is the free, MIT-licensed engine in this repository. **Invokard Studio Pro** is a visual editor for Windows 11 x64, sold separately for a **one-time payment of €22**. It includes 43 animation styles, four editable campaigns and three reusable product ad templates.
 
-### Three animated conversations in Studio Pro
+### From illustration to 3D animation
 
-<a href="https://nomteck.com/tools/invokard-studio#firefly"><img src="https://nomteck.com/media/studio-glow-sync41.jpg" alt="Watch Am I Glowing?" width="155"></a> <a href="https://nomteck.com/tools/invokard-studio#all-winter"><img src="https://nomteck.com/media/studio-winter-sync41.jpg" alt="Watch All Winter" width="155"></a> <a href="https://nomteck.com/tools/invokard-studio#studio-pro"><img src="https://nomteck.com/media/studio-entrevista-sync40.jpg" alt="Watch The Interview with English subtitles" width="155"></a>
-
-[**Am I Glowing?**](https://nomteck.com/tools/invokard-studio#firefly) · A firefly goes missing. Watch the little one on the right as he answers. I added the glow and sound effects in the edit.
-
-[**All Winter**](https://nomteck.com/tools/invokard-studio#all-winter) · Two friends meet again on a snowy train. I used the optional **Cartoon** module to find both mouths in the shot and follow the faces. Choose English or Spanish, add one WAV per turn and pick who speaks first. Both shorts have English dialogue and captions. Keep the mouths visible through head turns.
+<a href="https://nomteck.com/tools/invokard-studio#studio-pro"><img src="https://nomteck.com/media/studio-entrevista-sync40.jpg" alt="Watch The Interview with English subtitles" width="185"></a> <a href="https://nomteck.com/tools/invokard-studio#vox-07"><img src="https://nomteck.com/media/studio-vox07.jpg" alt="Watch VOX-07 with Pip and Moss" width="185"></a>
 
 [**The Interview · 22 s**](https://nomteck.com/tools/invokard-studio#studio-pro) · A dragon applies for a job at a bakery. I used three illustrations across seven shots, refined the mouth movements by hand and added captions, music and editing. This short has Spanish audio and English subtitles.
+
+[**VOX-07 · 17 s**](https://nomteck.com/tools/invokard-studio#vox-07) · Pip presses the one button he was told to leave alone. I modeled both robots in Blender and used eleven voice recordings to animate their mouths. The custom scene and multi-line dialogue tools are part of a development build.
+
+In the current release, **Cartoon** can track two mouths in one shot. Record a question and an answer in English or Spanish, then try another delivery without rendering the shot again.
 
 [Check requirements and get Studio Pro](https://simplificaconia.com/invokard-studio-2/#comprar)
 
