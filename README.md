@@ -70,9 +70,9 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
 [**VOX-07 · 17 s**](https://nomteck.com/tools/invokard-studio#vox-07) · Pip presses the one button he was told to leave alone. I modeled both robots in Blender and used eleven voice recordings to animate their mouths. Studio Pro 4.2 generates separate mouth animation curves for each speaker. Connect them to your own 3D rig. The pilot models and cockpit are custom artwork.
 
-[![€300 for a dot?](https://nomteck.com/art/gallos-tinta.webp)](https://nomteck.com/tools/invokard-studio#gallos-de-tinta)
+[![€300 for a dot?](https://nomteck.com/art/gallos-suno.webp)](https://nomteck.com/tools/invokard-studio#gallos-de-tinta)
 
-[**Gallos de Tinta · 9 s**](https://nomteck.com/tools/invokard-studio#gallos-de-tinta) · A client checks an invoice and the designer defends the logo. I drew the ink and screen print versions in code, then built the tavern and animated the characters with the Studio Pro 3D engine. Spanish dialogue, custom artwork.
+[**Gallos de Tinta · 12 s**](https://nomteck.com/tools/invokard-studio#gallos-de-tinta) · A client checks an invoice and the designer defends the logo. I drew the ink and screen print versions in code, then built the tavern and animated the characters with the Studio Pro 3D engine. I generated the music and voices for “Veinte euritos” with Suno.
 
 
 In the current release, **Cartoon** can track two mouths in one shot. Record a question and an answer in English or Spanish, then try another delivery without rendering the shot again.
