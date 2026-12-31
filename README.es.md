@@ -71,6 +71,11 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 [**VOX-07 · 17 s**](https://nomteck.com/es/tools/invokard-studio#vox-07) · Pip pulsa el único botón que no debía tocar. Modelé los dos robots en Blender y animé sus bocas con once grabaciones. El corto está en inglés. La escena personalizada y el sistema de diálogo largo pertenecen a una versión en desarrollo.
 
+[![¿Trescientos euros por un punto?](https://nomteck.com/art/gallos-tinta.webp)](https://nomteck.com/es/tools/invokard-studio#gallos-de-tinta)
+
+[**Gallos de Tinta · 9 s**](https://nomteck.com/es/tools/invokard-studio#gallos-de-tinta) · La clienta mira la factura y el diseñador defiende el logotipo. Dibujé la tinta y la serigrafía con código. Para la taberna y los personajes usé el motor 3D de Studio Pro con diseños propios.
+
+
 En la versión actual, **Cartoon** detecta y sigue dos bocas en el mismo plano. Puedes grabar una pregunta y una respuesta en español o inglés y probar otra entonación sin repetir el rodaje.
 
 [Ver requisitos y comprar Studio Pro](https://simplificaconia.com/invokard-studio-2/#comprar)
