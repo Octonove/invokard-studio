@@ -68,7 +68,7 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
 [**The Interview · 22 s**](https://nomteck.com/tools/invokard-studio#studio-pro) · A dragon applies for a job at a bakery. I used three illustrations across seven shots, refined the mouth movements by hand and added captions, music and editing. This short has Spanish audio and English subtitles.
 
-[**VOX-07 · 17 s**](https://nomteck.com/tools/invokard-studio#vox-07) · Pip presses the one button he was told to leave alone. I modeled both robots in Blender and used eleven voice recordings to animate their mouths. The custom scene and multi-line dialogue tools are part of a development build.
+[**VOX-07 · 17 s**](https://nomteck.com/tools/invokard-studio#vox-07) · Pip presses the one button he was told to leave alone. I modeled both robots in Blender and used eleven voice recordings to animate their mouths. Studio Pro 4.2 generates separate mouth animation curves for each speaker. Connect them to your own 3D rig. The pilot models and cockpit are custom artwork.
 
 [![€300 for a dot?](https://nomteck.com/art/gallos-tinta.webp)](https://nomteck.com/tools/invokard-studio#gallos-de-tinta)
 
