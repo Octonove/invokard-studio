@@ -70,6 +70,11 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
 [**VOX-07 · 17 s**](https://nomteck.com/tools/invokard-studio#vox-07) · Pip presses the one button he was told to leave alone. I modeled both robots in Blender and used eleven voice recordings to animate their mouths. The custom scene and multi-line dialogue tools are part of a development build.
 
+[![€300 for a dot?](https://nomteck.com/art/gallos-tinta.webp)](https://nomteck.com/tools/invokard-studio#gallos-de-tinta)
+
+[**Gallos de Tinta · 9 s**](https://nomteck.com/tools/invokard-studio#gallos-de-tinta) · A client checks an invoice and the designer defends the logo. I drew the ink and screen print versions in code, then built the tavern and animated the characters with the Studio Pro 3D engine. Spanish dialogue, custom artwork.
+
+
 In the current release, **Cartoon** can track two mouths in one shot. Record a question and an answer in English or Spanish, then try another delivery without rendering the shot again.
 
 [Check requirements and get Studio Pro](https://simplificaconia.com/invokard-studio-2/#comprar)
