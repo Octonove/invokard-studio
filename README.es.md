@@ -69,7 +69,7 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 [**La entrevista · 22 s**](https://nomteck.com/es/tools/invokard-studio#studio-pro) · Un dragón busca trabajo en una pastelería. Para los siete planos usé tres dibujos, retoqué el movimiento de los labios a mano y añadí montaje, música y subtítulos.
 
-[**VOX-07 · 17 s**](https://nomteck.com/es/tools/invokard-studio#vox-07) · Pip pulsa el único botón que no debía tocar. Modelé los dos robots en Blender y animé sus bocas con once grabaciones. El corto está en inglés. La escena personalizada y el sistema de diálogo largo pertenecen a una versión en desarrollo.
+[**VOX-07 · 17 s**](https://nomteck.com/es/tools/invokard-studio#vox-07) · Pip pulsa el único botón que no debía tocar. Modelé los dos robots en Blender y animé sus bocas con once grabaciones. El corto está en inglés. Studio Pro 4.2 genera curvas independientes para la boca de cada personaje. Tú las conectas a tu modelo 3D. Los robots y la cabina son diseños propios.
 
 [![¿Trescientos euros por un punto?](https://nomteck.com/art/gallos-tinta.webp)](https://nomteck.com/es/tools/invokard-studio#gallos-de-tinta)
 
