@@ -71,9 +71,9 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 [**VOX-07 · 17 s**](https://nomteck.com/es/tools/invokard-studio#vox-07) · Pip pulsa el único botón que no debía tocar. Modelé los dos robots en Blender y animé sus bocas con once grabaciones. El corto está en inglés. Studio Pro 4.2 genera curvas independientes para la boca de cada personaje. Tú las conectas a tu modelo 3D. Los robots y la cabina son diseños propios.
 
-[![¿Trescientos euros por un punto?](https://nomteck.com/art/gallos-tinta.webp)](https://nomteck.com/es/tools/invokard-studio#gallos-de-tinta)
+[![¿Trescientos euros por un punto?](https://nomteck.com/art/gallos-suno.webp)](https://nomteck.com/es/tools/invokard-studio#gallos-de-tinta)
 
-[**Gallos de Tinta · 9 s**](https://nomteck.com/es/tools/invokard-studio#gallos-de-tinta) · La clienta mira la factura y el diseñador defiende el logotipo. Dibujé la tinta y la serigrafía con código. Para la taberna y los personajes usé el motor 3D de Studio Pro con diseños propios.
+[**Gallos de Tinta · 12 s**](https://nomteck.com/es/tools/invokard-studio#gallos-de-tinta) · La clienta mira la factura y el diseñador defiende el logotipo. Dibujé la tinta y la serigrafía con código. Para la taberna y los personajes usé el motor 3D de Studio Pro con diseños propios. Generé la música y las voces de «Veinte euritos» con Suno.
 
 
 En la versión actual, **Cartoon** detecta y sigue dos bocas en el mismo plano. Puedes grabar una pregunta y una respuesta en español o inglés y probar otra entonación sin repetir el rodaje.
