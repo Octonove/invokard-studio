@@ -8,7 +8,7 @@ Convierte tus clips en un MP4 con subtítulos o crea una escena animada a partir
 
 [Dinosaurio de plastilina](https://nomteck.com/demos/dino) · [Puerto de papel](https://nomteck.com/demos/paper) · [Ciudad de neón](https://nomteck.com/demos/neon) · [Repositorio en GitHub](https://github.com/Octonove/invokard-studio)
 
-[Comparar la edición gratuita y Pro en 19,5 s · MP4 con audio en español](https://nomteck.com/art/studio-reel-es.mp4?v=32)
+[Comparar la edición gratuita y Pro en 19,5 s · MP4 con audio en español](https://nomteck.com/art/studio-ritmo-es.mp4?v=33)
 
 ## Instalar
 

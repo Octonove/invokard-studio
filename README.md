@@ -8,7 +8,7 @@ Turn a folder of clips into a captioned MP4 or build an animated scene from a pr
 
 [Clay dinosaur](https://nomteck.com/demos/dino) · [Paper harbour](https://nomteck.com/demos/paper) · [Neon skyline](https://nomteck.com/demos/neon) · [Source on GitHub](https://github.com/Octonove/invokard-studio)
 
-[Compare Free and Pro in 19.5 s · MP4 with Spanish vocals and English captions](https://nomteck.com/art/studio-reel-en.mp4?v=32)
+[Compare Free and Pro in 19.5 s · MP4 with Spanish vocals and English captions](https://nomteck.com/art/studio-ritmo-en.mp4?v=33)
 
 ## Install
 
