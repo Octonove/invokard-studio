@@ -1,5 +1,28 @@
 # Invokard Studio
 
+*Lee esto en español: [README.es.md](README.es.md).*
+
+**€300 for a dot?** The client wants an explanation. The designer grabs the mic. Change the bill, the voices and every line in the free edition.
+
+[![Gallos de Tinta. A designer and a client face off at the bar. Watch with sound.](examples/gallos/gallos-de-tinta.jpg)](examples/gallos/gallos-de-tinta.mp4)
+
+[**Watch Clásica with sound · 12.32 s**](examples/gallos/gallos-de-tinta.mp4) · [Edit the scene](skills/invokard-studio/assets/examples/gallos/clasica.json) · [Guide and lightweight template](examples/gallos/) · [Explore Studio Pro](#invokard-studio-pro)
+
+## Gallos de Tinta in the free edition
+
+The example includes the original **Clásica** vector characters, the bar, the invoice and the camera cuts for the opening four lines. Try changing €300 to €450 in the script. Your computer draws every frame locally.
+
+Run these commands from the repository root with Python 3.10+ and FFmpeg installed
+
+```bash
+python -m pip install -r requirements.txt pycairo
+python skills/invokard-studio/scripts/gallos.py --classic --width 1920 -o demo.mp4
+```
+
+The render is silent by default. Add `--audio voice.wav` to drive mouth movement with your recording. The Spanish demo features “Veinte euritos”. **Music and vocals generated with Suno**. The video and recording are [outside the MIT code licence](MEDIA_LICENSE.md). The soundtrack is only included in the demo video.
+
+## More free examples
+
 [![A clay dinosaur, a pop-up paper harbour and a neon skyline in the rain.](examples/showcase.gif)](https://nomteck.com/#demos)
 
 **Watch the animations and try the prompts** · [Clay dinosaur](https://nomteck.com/demos/dino) · [Paper harbour](https://nomteck.com/demos/paper) · [Neon skyline](https://nomteck.com/demos/neon) · [A Git history in 3D](https://nomteck.com/demos/city)
@@ -17,8 +40,6 @@ before/after wipes, cuts on the beat, end cards, a proper audio mix. The **anima
 headless browser, encoded with ffmpeg) draws what is designed rather than filmed: kinetic type, animated ads, a
 product in 3D, physics, particles. One script can use both. Bring AI images and clips from Magnific (or any
 provider), the client's own footage, a song and its artwork, or nothing at all.
-
-*Lee esto en español: [README.es.md](README.es.md).*
 
 **Install in Claude Code** (two commands, [details](#install)):
 
@@ -62,6 +83,16 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 
 **Invokard Studio** is the free, MIT-licensed engine in this repository. **Invokard Studio Pro** is a visual editor for Windows 11 x64, sold separately for a **one-time payment of €22**. It includes 43 animation styles, four editable campaigns and three reusable product ad templates.
 
+### Gallos de Tinta and Titanic
+
+| [Screen print · 2D](https://nomteck.com/art/gallos-tinta-pro.mp4?v=31) | [Tavern · 3D](https://nomteck.com/art/gallos-tinta-taberna.mp4?v=31) | [Titanic · 3D cinema](https://nomteck.com/art/titanic-cine-3d.mp4?v=31) |
+|---|---|---|
+| [![Screen print](https://nomteck.com/art/gallos-tinta-pro.webp?v=31)](https://nomteck.com/art/gallos-tinta-pro.mp4?v=31) | [![Tavern](https://nomteck.com/art/gallos-tinta-taberna.webp?v=31)](https://nomteck.com/art/gallos-tinta-taberna.mp4?v=31) | [![Titanic](https://nomteck.com/art/titanic-cine-3d.webp?v=31)](https://nomteck.com/art/titanic-cine-3d.mp4?v=31) |
+
+[Compare the three styles](https://simplificaconia.com/invokard-studio-2/#gallos-de-tinta) with the same voices. [Clásica 2D](https://nomteck.com/art/gallos-tinta-2d.mp4?v=31) is the free editable example above. Screen print and the 3D tavern are the other two treatments of the scene. Music and vocals for “Veinte euritos” generated with Suno.
+
+[Filming with Studio Pro](https://simplificaconia.com/invokard-studio-2/#rodaje) · The Titanic clip shows camera movement in a 3D scene.
+
 ### From illustration to 3D animation
 
 <a href="https://nomteck.com/tools/invokard-studio#studio-pro"><img src="https://nomteck.com/media/studio-entrevista-sync40.jpg" alt="Watch The Interview with English subtitles" width="185"></a> <a href="https://nomteck.com/tools/invokard-studio#vox-07"><img src="https://nomteck.com/media/studio-vox07.jpg" alt="Watch VOX-07 with Pip and Moss" width="185"></a>
@@ -69,11 +100,6 @@ bent in neon tubes or painted ([demo](examples/styles/pictures/)).
 [**The Interview · 22 s**](https://nomteck.com/tools/invokard-studio#studio-pro) · A dragon applies for a job at a bakery. I used three illustrations across seven shots, refined the mouth movements by hand and added captions, music and editing. This short has Spanish audio and English subtitles.
 
 [**VOX-07 · 17 s**](https://nomteck.com/tools/invokard-studio#vox-07) · Pip presses the one button he was told to leave alone. I modeled both robots in Blender and used eleven voice recordings to animate their mouths. Studio Pro 4.2 generates separate mouth animation curves for each speaker. Connect them to your own 3D rig. The pilot models and cockpit are custom artwork.
-
-[![€300 for a dot?](https://nomteck.com/art/gallos-suno.webp)](https://nomteck.com/tools/invokard-studio#gallos-de-tinta)
-
-[**Gallos de Tinta · 12 s**](https://nomteck.com/tools/invokard-studio#gallos-de-tinta) · A client checks an invoice and the designer defends the logo. I drew the ink and screen print versions in code, then built the tavern and animated the characters with the Studio Pro 3D engine. I generated the music and voices for “Veinte euritos” with Suno.
-
 
 In the current release, **Cartoon** can track two mouths in one shot. Record a question and an answer in English or Spanish, then try another delivery without rendering the shot again.
 

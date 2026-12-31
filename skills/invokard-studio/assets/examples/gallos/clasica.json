@@ -1,0 +1,15 @@
+{
+  "title": "Gallos de Tinta",
+  "subtitle": "Veinte euritos",
+  "names": ["Diseñador gráfico", "Clienta"],
+  "colors": ["#FFB436", "#28F5D0"],
+  "duration": 12.32,
+  "bpm": 96,
+  "laugh": {"side": 1, "end": 1.84},
+  "turns": [
+    {"start": 4.688, "end": 5.526, "side": 1, "text": "¿Trescientos?", "pose": "shock", "shot": "bill", "label": "Factura", "value": "300 €"},
+    {"start": 5.919, "end": 6.665, "side": 0, "text": "Con factura.", "pose": "smirk", "shot": "bill", "label": "Factura", "value": "300 €", "beats": [6.21]},
+    {"start": 6.972, "end": 7.992, "side": 1, "text": "¿Por un punto?", "pose": "accuse", "shot": "dot", "beats": [7.21506, 7.43]},
+    {"start": 8.428, "end": 9.347, "side": 0, "text": "Y un círculo.", "pose": "calm", "shot": "ring", "beats": [8.57873, 8.74]}
+  ]
+}

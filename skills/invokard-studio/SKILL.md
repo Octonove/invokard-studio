@@ -56,6 +56,7 @@ them at `.env.example`.
 
 | The material is… | Route | Reference |
 |---|---|---|
+| Timed two-person comic dialogue | **Gallos de Tinta · Clásica** · Copy `assets/examples/gallos/clasica.json` into the project. Set names, turns, poses, shots and absolute word times. Run `python <skill>/scripts/gallos.py scene.json --classic -o scene.mp4` (Pycairo, 16:9, 25 fps). Omit `--classic` for the lightweight Pillow template. Add `--audio voice.wav` for a licensed 16-bit PCM recording. | `scripts/gallos.py --help` |
 | Nothing yet: a topic, an article, a carousel | **A · Generated**: script → voice (one file per sentence) → AI illustrations → clips → captions | `references/production.md` |
 | The client's own clips or photos | **B · Footage**: contact sheets → pick segments → cut on the beat → before/after → end card | `references/footage.md` |
 | A recorded narration, an interview, a song | **C · Own audio**: `align.py` gives word timings → captions from words | `references/production.md` § Captions |

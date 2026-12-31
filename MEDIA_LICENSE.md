@@ -1,5 +1,13 @@
 # Example media and third-party assets
 
+## Gallos de Tinta · Clásica
+
+The Python tool, procedural drawing code and editable JSON scene ship under the code licence. The finished [demo](examples/gallos/gallos-de-tinta.mp4), the example stills and the recording of “Veinte euritos” are outside that licence. Music and vocals generated with Suno. The recording is included only within the demo video. No permission is granted to extract, reuse or redistribute the soundtrack. Use your own licensed audio for new renders.
+
+La herramienta en Python, el código de dibujo y la escena JSON editable se distribuyen con la licencia del código. El vídeo de muestra, los fotogramas de ejemplo y la grabación de «Veinte euritos» quedan fuera de esa licencia. Música y voces generadas con Suno. La grabación se incluye solo en el vídeo de muestra. No se autoriza extraer, reutilizar ni redistribuir la pista. Para tus propios vídeos usa audio con los derechos correspondientes.
+
+## Other examples
+
 The MIT licence in [LICENSE](LICENSE) covers Invokard Studio's source code and documentation. It does **not** grant rights to reuse or redistribute the example reels, preview GIFs, covers, photographs, illustrations, recordings, music, voice performances, logos or other media under `examples/`.
 
 Antonio José Bergoños / Octonove publishes these examples with permission to demonstrate the software. Viewing or cloning this repository does not grant permission to use those media assets in another project. To reuse an example, ask the relevant rights holder first. You are welcome to make your own reel with the MIT-licensed engine and media you own or are licensed to use.

@@ -1,5 +1,28 @@
 # Invokard Studio
 
+*Read this in English: [README.md](README.md).*
+
+**¿Trescientos euros por un punto?** Una clienta pide explicaciones. El diseñador coge el micro. Tú puedes cambiar la factura, las voces y cada réplica en la edición gratuita.
+
+[![Gallos de Tinta. El diseñador y la clienta se enfrentan en la barra de La Yema. Ver el vídeo con sonido.](examples/gallos/gallos-de-tinta.jpg)](examples/gallos/gallos-de-tinta.mp4)
+
+[**Ver Clásica con sonido · 12,32 s**](examples/gallos/gallos-de-tinta.mp4) · [Editar la escena](skills/invokard-studio/assets/examples/gallos/clasica.json) · [Guía y plantilla ligera](examples/gallos/) · [Ver Studio Pro](#invokard-studio-pro)
+
+## Gallos de Tinta con la edición gratuita
+
+El ejemplo incluye las dos figuras vectoriales originales de **Clásica**, el bar, la factura y los cambios de plano de las cuatro primeras réplicas. Prueba a cambiar los 300 € por 450 € en el guion. El programa dibuja cada fotograma en tu equipo.
+
+Desde la raíz del repositorio, con Python 3.10 o posterior y FFmpeg instalado
+
+```bash
+python -m pip install -r requirements.txt pycairo
+python skills/invokard-studio/scripts/gallos.py --classic --width 1920 -o demo.mp4
+```
+
+El render sale sin sonido. Añade `--audio voz.wav` para animar la boca con tu grabación. La muestra incluye «Veinte euritos». **Música y voces generadas con Suno**. El vídeo y la grabación quedan [fuera de la licencia MIT del código](MEDIA_LICENSE.md). La pista no se distribuye por separado.
+
+## Más ejemplos gratuitos
+
 [![Un dinosaurio de plastilina, un puerto de papel y una ciudad de neón bajo la lluvia.](examples/showcase.gif)](https://nomteck.com/es#demos)
 
 **Vídeos completos y prompts** · [Dinosaurio de plastilina](https://nomteck.com/es/demos/dino) · [Puerto de papel](https://nomteck.com/es/demos/paper) · [Ciudad de neón](https://nomteck.com/es/demos/neon) · [Git en 3D](https://nomteck.com/es/demos/city)
@@ -18,8 +41,6 @@ cierre y una mezcla de audio bien hecha. El motor de **animación** (React dibuj
 codificado con ffmpeg) dibuja lo que se diseña en vez de grabarse: tipografía en movimiento, anuncios animados, un
 producto en 3D, física, partículas. Un mismo script puede usar los dos. Trae imágenes y clips de Magnific (o de
 cualquier otro proveedor), el metraje del propio cliente, una canción y su portada, o nada.
-
-*Read this in English: [README.md](README.md).*
 
 **Instalar en Claude Code** (dos comandos, [detalles](#instalar)):
 
@@ -63,6 +84,16 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 
 **Invokard Studio** es el motor gratuito de este repositorio, con licencia MIT. **Invokard Studio Pro** es un editor visual para Windows 11 x64. Se vende por separado y cuesta **22 € en un pago único**. Incluye 43 estilos, cuatro campañas editables y tres plantillas de anuncio de producto.
 
+### Gallos de Tinta y Titanic
+
+| [Serigrafía 2D](https://nomteck.com/art/gallos-tinta-pro.mp4?v=31) | [Taberna 3D](https://nomteck.com/art/gallos-tinta-taberna.mp4?v=31) | [Titanic · Cine 3D](https://nomteck.com/art/titanic-cine-3d.mp4?v=31) |
+|---|---|---|
+| [![Serigrafía](https://nomteck.com/art/gallos-tinta-pro.webp?v=31)](https://nomteck.com/art/gallos-tinta-pro.mp4?v=31) | [![Taberna](https://nomteck.com/art/gallos-tinta-taberna.webp?v=31)](https://nomteck.com/art/gallos-tinta-taberna.mp4?v=31) | [![Titanic](https://nomteck.com/art/titanic-cine-3d.webp?v=31)](https://nomteck.com/art/titanic-cine-3d.mp4?v=31) |
+
+[Compara los tres estilos](https://simplificaconia.com/invokard-studio-2/#gallos-de-tinta) con las mismas voces. La [Clásica 2D](https://nomteck.com/art/gallos-tinta-2d.mp4?v=31) se puede editar gratis arriba. Serigrafía y Taberna 3D son las otras dos versiones de la escena. «Veinte euritos» lleva música y voces generadas con Suno.
+
+[Rodaje con Studio Pro](https://simplificaconia.com/invokard-studio-2/#rodaje) · El vídeo de Titanic muestra el trabajo de cámara en una escena 3D.
+
 ### Del dibujo a la animación 3D
 
 <a href="https://nomteck.com/es/tools/invokard-studio#studio-pro"><img src="https://nomteck.com/media/studio-entrevista-sync40.jpg" alt="Ver La entrevista con el dragón y la pastelera" width="185"></a> <a href="https://nomteck.com/es/tools/invokard-studio#vox-07"><img src="https://nomteck.com/media/studio-vox07.jpg" alt="Ver VOX-07 con Pip y Moss" width="185"></a>
@@ -70,11 +101,6 @@ modelados en plastilina, doblados en tubo de neón o pintados ([demo](examples/s
 [**La entrevista · 22 s**](https://nomteck.com/es/tools/invokard-studio#studio-pro) · Un dragón busca trabajo en una pastelería. Para los siete planos usé tres dibujos, retoqué el movimiento de los labios a mano y añadí montaje, música y subtítulos.
 
 [**VOX-07 · 17 s**](https://nomteck.com/es/tools/invokard-studio#vox-07) · Pip pulsa el único botón que no debía tocar. Modelé los dos robots en Blender y animé sus bocas con once grabaciones. El corto está en inglés. Studio Pro 4.2 genera curvas independientes para la boca de cada personaje. Tú las conectas a tu modelo 3D. Los robots y la cabina son diseños propios.
-
-[![¿Trescientos euros por un punto?](https://nomteck.com/art/gallos-suno.webp)](https://nomteck.com/es/tools/invokard-studio#gallos-de-tinta)
-
-[**Gallos de Tinta · 12 s**](https://nomteck.com/es/tools/invokard-studio#gallos-de-tinta) · La clienta mira la factura y el diseñador defiende el logotipo. Dibujé la tinta y la serigrafía con código. Para la taberna y los personajes usé el motor 3D de Studio Pro con diseños propios. Generé la música y las voces de «Veinte euritos» con Suno.
-
 
 En la versión actual, **Cartoon** detecta y sigue dos bocas en el mismo plano. Puedes grabar una pregunta y una respuesta en español o inglés y probar otra entonación sin repetir el rodaje.
 
